@@ -4,54 +4,24 @@
     android:layout_height="wrap_content"
     android:orientation="vertical"
     android:padding="@dimen/spacing_m"
-    android:layout_margin="@dimen/spacing_s"
+    android:layout_marginBottom="@dimen/spacing_m"
     android:background="@drawable/bg_card"
     android:clickable="true"
-    android:focusable="true"
-    android:contentDescription="@string/cd_history_item">
+    android:focusable="true">
 
-    <TextView
-        android:id="@+id/tvObjectName"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:textColor="@color/color_text_secondary"
-        android:textSize="@dimen/text_large"
-        android:textStyle="bold"/>
+    <TextView android:id="@+id/tvObjectName" style="@style/DetailRow"
+        android:paddingVertical="@dimen/spacing_xs"
+        android:textSize="@dimen/text_large" android:textStyle="bold"/>
+    <TextView android:id="@+id/tvTime" style="@style/DetailRow"
+        android:paddingVertical="@dimen/spacing_xs"/>
+    <TextView android:id="@+id/tvStatus" style="@style/DetailRow"
+        android:paddingVertical="@dimen/spacing_xs"
+        android:textSize="@dimen/text_caption"/>
+    <TextView android:id="@+id/tvContext" style="@style/DetailRow"
+        android:paddingVertical="@dimen/spacing_xs"
+        android:textSize="@dimen/text_caption"/>
 
-    <TextView
-        android:id="@+id/tvTime"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:textColor="@color/color_text_primary"
-        android:textSize="@dimen/text_body"
-        android:layout_marginTop="@dimen/spacing_xs"/>
-
-    <TextView
-        android:id="@+id/tvStatus"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:textColor="@color/color_text_primary"
-        android:textSize="@dimen/text_caption"
-        android:layout_marginTop="@dimen/spacing_xs"/>
-
-    <TextView
-        android:id="@+id/tvContext"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:textColor="@color/color_text_primary"
-        android:textSize="@dimen/text_small"
-        android:layout_marginTop="@dimen/spacing_xs"/>
-
-    <Button
-        android:id="@+id/btnDelete"
-        android:layout_width="wrap_content"
-        android:layout_height="@dimen/touch_target_min"
-        android:layout_gravity="end"
-        android:layout_marginTop="@dimen/spacing_xs"
-        android:paddingHorizontal="@dimen/spacing_l"
-        android:text="@string/history_delete_one"
-        android:textColor="@color/color_on_secondary"
-        android:textSize="@dimen/text_small"
-        android:background="@drawable/bg_button_secondary_orange"
-        android:contentDescription="@string/history_delete_one"/>
+    <android.widget.Button android:id="@+id/btnDelete" style="@style/AppButtonDanger"
+        android:layout_marginTop="@dimen/spacing_s"
+        android:text="@string/history_delete_one"/>
 </LinearLayout>

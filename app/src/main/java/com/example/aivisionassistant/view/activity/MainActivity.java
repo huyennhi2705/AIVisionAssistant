@@ -1,5 +1,7 @@
 package com.example.aivisionassistant.view.activity;
 
+import android.content.Context;
+import com.example.aivisionassistant.view.DisplayPrefs;
 import android.os.Bundle;
 import android.view.View;
 import android.view.ViewGroup;
@@ -34,9 +36,16 @@ public class MainActivity extends AppCompatActivity {
     private BottomNavigationView bottomNav;
     private View navDivider;
     private boolean syncingSelection = false;
+    private boolean bottomInsetOnRoot = false;
+
+    @Override
+    protected void attachBaseContext(Context newBase) {
+        super.attachBaseContext(DisplayPrefs.wrap(newBase));
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        DisplayPrefs.applyTheme(this);
         super.onCreate(savedInstanceState);
         WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
         setContentView(R.layout.activity_main);
@@ -71,6 +80,17 @@ public class MainActivity extends AppCompatActivity {
             bottomNav.setVisibility(visibility);
             navDivider.setVisibility(visibility);
             toolbar.setTitle(destination.getLabel());
+            // Nút quay lại cho các màn hình con
+            if (isDetail || id == R.id.helpFragment) {
+                toolbar.setNavigationIcon(R.drawable.ic_back);
+                toolbar.setNavigationContentDescription(R.string.cd_back_button);
+                toolbar.setNavigationOnClickListener(v -> navController.popBackStack());
+            } else {
+                toolbar.setNavigationIcon(null);
+            }
+            // Khi ẩn menu dưới, chừa chỗ cho thanh điều hướng hệ thống
+            bottomInsetOnRoot = isDetail;
+            ViewCompat.requestApplyInsets(findViewById(R.id.mainRoot));
             syncSelection(id, args);
         });
     }
@@ -81,7 +101,7 @@ public class MainActivity extends AppCompatActivity {
         ViewCompat.setOnApplyWindowInsetsListener(root, (v, insets) -> {
             Insets bars = insets.getInsets(
                     WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
-            v.setPadding(bars.left, bars.top, bars.right, 0);
+            v.setPadding(bars.left, bars.top, bars.right, bottomInsetOnRoot ? bars.bottom : 0);
             bottomNav.setPadding(0, 0, 0, bars.bottom);
             ViewGroup.LayoutParams lp = bottomNav.getLayoutParams();
             lp.height = navHeight + bars.bottom;

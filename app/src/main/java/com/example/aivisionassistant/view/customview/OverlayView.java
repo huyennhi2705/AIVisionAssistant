@@ -1,5 +1,8 @@
 package com.example.aivisionassistant.view.customview;
 
+import android.util.TypedValue;
+import androidx.core.content.ContextCompat;
+import com.example.aivisionassistant.R;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Color;
@@ -22,6 +25,7 @@ import java.util.Locale;
 public class OverlayView extends View {
 
     private final Paint dimPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint haloPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint boxPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint labelBgPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint labelTextPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -38,19 +42,25 @@ public class OverlayView extends View {
     }
 
     private void init() {
-        dimPaint.setColor(0xB3000000);
+        int blue = ContextCompat.getColor(getContext(), R.color.color_blue_deep);
+
+        dimPaint.setColor(ContextCompat.getColor(getContext(), R.color.color_overlay_dim));
         dimPaint.setStyle(Paint.Style.FILL);
 
-        boxPaint.setColor(0xFFFFD600);
-        boxPaint.setStyle(Paint.Style.STROKE);
-        boxPaint.setStrokeWidth(6f);
-        boxPaint.setStrokeCap(Paint.Cap.ROUND);
+        haloPaint.setColor(blue);
+        haloPaint.setStyle(Paint.Style.STROKE);
+        haloPaint.setStrokeWidth(dp(10));
 
-        labelBgPaint.setColor(0xCC000000);
+        boxPaint.setColor(Color.WHITE);
+        boxPaint.setStyle(Paint.Style.STROKE);
+        boxPaint.setStrokeWidth(dp(4));
+
+        labelBgPaint.setColor(blue);
         labelBgPaint.setStyle(Paint.Style.FILL);
 
         labelTextPaint.setColor(Color.WHITE);
-        labelTextPaint.setTextSize(40f);
+        labelTextPaint.setTextSize(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, 20,
+                getResources().getDisplayMetrics()));
         labelTextPaint.setFakeBoldText(true);
     }
 
@@ -72,10 +82,15 @@ public class OverlayView extends View {
         super.onDraw(canvas);
         if (detections.isEmpty()) return;
 
-        // 1) Vẽ nền tối toàn màn hình
+        // 1) Làm tối phần ngoài các vật thể (vùng vật thể giữ nguyên độ sáng)
+        canvas.save();
+        for (DetectionResult r : detections) {
+            canvas.clipOutRect(r.getLeft(), r.getTop(), r.getRight(), r.getBottom());
+        }
         canvas.drawRect(0, 0, getWidth(), getHeight(), dimPaint);
+        canvas.restore();
 
-        // 2) Với mỗi detection: "khoét sáng" vùng vật thể + vẽ khung + nhãn
+        // 2) Với mỗi detection: khung hai lớp (xanh + trắng) và nhãn
         for (DetectionResult r : detections) {
             tmpRect.set(r.getLeft(), r.getTop(), r.getRight(), r.getBottom());
             // Giới hạn trong biên view
@@ -85,27 +100,25 @@ public class OverlayView extends View {
             if (tmpRect.bottom > getHeight()) tmpRect.bottom = getHeight();
             if (tmpRect.width() <= 0 || tmpRect.height() <= 0) continue;
 
-            // Làm sáng vùng vật thể: vẽ một rect trong suốt đè lên nền dim
-            Paint clear = new Paint();
-            clear.setXfermode(new android.graphics.PorterDuffXfermode(
-                    android.graphics.PorterDuff.Mode.CLEAR));
-            canvas.drawRect(tmpRect, clear);
-
-            // Vẽ khung
+            canvas.drawRect(tmpRect, haloPaint);
             canvas.drawRect(tmpRect, boxPaint);
 
-            // Nhãn
+            // Nhãn: nền xanh đậm, chữ trắng
             String label = String.format(Locale.US, "%s %.0f%%",
                     r.getLabel(), r.getConfidence() * 100);
             labelTextPaint.getTextBounds(label, 0, label.length(), tmpLabelRect);
-            float pad = 8f;
+            float pad = dp(6);
             float labelLeft = tmpRect.left;
             float labelTop = Math.max(0, tmpRect.top - tmpLabelRect.height() - pad * 2);
             float labelRight = labelLeft + tmpLabelRect.width() + pad * 2;
             float labelBottom = labelTop + tmpLabelRect.height() + pad * 2;
-            canvas.drawRoundRect(labelLeft, labelTop, labelRight, labelBottom, 8f, 8f, labelBgPaint);
+            canvas.drawRoundRect(labelLeft, labelTop, labelRight, labelBottom, pad, pad, labelBgPaint);
             canvas.drawText(label, labelLeft + pad, labelBottom - pad - tmpLabelRect.bottom,
                     labelTextPaint);
         }
+    }
+
+    private float dp(float value) {
+        return value * getResources().getDisplayMetrics().density;
     }
 }

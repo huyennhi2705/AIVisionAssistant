@@ -9,7 +9,7 @@
     <string name="permission_title">AI Vision Assistant</string>
     <string name="permission_description">Ứng dụng cần quyền Camera để nhận diện vật thể và quyền Micro để bạn ra lệnh bằng giọng nói.</string>
     <string name="permission_grant_button">CHẠM ĐỂ CẤP QUYỀN</string>
-    <string name="permission_welcome_tts">Chào mừng bạn. Để ứng dụng tìm đồ vật giúp bạn, hãy chạm vào nút màu vàng lớn ở giữa màn hình, sau đó chọn Cho phép.</string>
+    <string name="permission_welcome_tts">Chào mừng bạn. Để ứng dụng tìm đồ vật giúp bạn, hãy chạm vào nút màu xanh lớn ở giữa màn hình, sau đó chọn Cho phép.</string>
     <string name="permission_denied_tts">Bạn vừa từ chối quyền truy cập. Ứng dụng cần quyền Camera và Micro để hoạt động. Hãy vào phần Cài đặt ứng dụng để bật các quyền cần thiết.</string>
     <string name="permission_denied_permanent_tts">Bạn đã từ chối vĩnh viễn. Ứng dụng sẽ mở phần cài đặt để bạn bật quyền Camera và Micro.</string>
     <string name="permission_open_settings">MỞ CÀI ĐẶT ỨNG DỤNG</string>
@@ -147,7 +147,7 @@
     <string name="help_title">Hướng dẫn sử dụng</string>
     <string name="help_intro">Ứng dụng AI Vision Assistant giúp bạn tìm đồ vật, nhận diện vật thể và hiểu môi trường xung quanh.</string>
     <string name="help_step_1_title">Bước 1: Cấp quyền</string>
-    <string name="help_step_1_body">Khi mở ứng dụng lần đầu, hãy chạm vào nút vàng lớn và chọn Cho phép Camera và Micro.</string>
+    <string name="help_step_1_body">Khi mở ứng dụng lần đầu, hãy chạm vào nút xanh lớn và chọn Cho phép Camera và Micro.</string>
     <string name="help_step_2_title">Bước 2: Bắt đầu tìm đồ vật</string>
     <string name="help_step_2_body">Từ trang chủ, chạm BẮT ĐẦU TÌM ĐỒ VẬT, rồi nói tên đồ vật bạn muốn tìm hoặc chạm vào màn hình để ra lệnh bằng giọng nói.</string>
     <string name="help_step_3_title">Bước 3: Làm theo hướng dẫn</string>
@@ -196,8 +196,6 @@
     <string name="gemini_no_api_key">Chưa cấu hình Gemini API Key. Tính năng AI trực tuyến tạm thời bị vô hiệu hoá.</string>
     <string name="gemini_error_generic">Không thể lấy phản hồi từ AI trực tuyến. Vui lòng thử lại.</string>
     <string name="gemini_system_prompt">Bạn là trợ lý AI hỗ trợ người khiếm thị và người có thị lực kém. Hãy phân tích hình ảnh và trả lời bằng tiếng Việt. Sử dụng câu ngắn, dễ hiểu, tối đa 2 câu. Ưu tiên mô tả vật thể, vị trí tương đối trái phải giữa và các vật thể làm mốc. Không được khẳng định những chi tiết không thể xác định chắc chắn từ hình ảnh. Nếu không nhìn rõ, hãy nói rõ rằng bạn chưa thể xác định.</string>
-    <!-- TODO: Remove or change this placeholder text -->
-    <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="nav_home">Trang chủ</string>
     <string name="nav_recognition">Nhận diện</string>
     <string name="nav_search">Tìm kiếm</string>

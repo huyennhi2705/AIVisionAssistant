@@ -1,45 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="color_text_muted">#C4C9D1</color>
-    <color name="color_nav_selected_bg">#40FFD600</color>
-    <!-- ==================== NỀN & VĂN BẢN ==================== -->
-    <color name="color_background">#000000</color>
-    <color name="color_surface">#121212</color>
-    <color name="color_surface_elevated">#1E1E1E</color>
-    <color name="color_text_primary">#FFFFFF</color>
-    <color name="color_text_secondary">#FFD600</color>
-    <color name="color_text_on_button">#000000</color>
-    <color name="color_divider">#3A3A3A</color>
-
-    <!-- ==================== NÚT CHÍNH (VÀNG) ==================== -->
-    <color name="color_primary">#FFD600</color>
-    <color name="color_primary_dark">#C7A500</color>
-    <color name="color_on_primary">#000000</color>
-
-    <!-- ==================== NÚT PHỤ ==================== -->
-    <color name="color_secondary_blue">#0D47A1</color>
-    <color name="color_secondary_blue_dark">#002171</color>
-    <color name="color_secondary_orange">#E65100</color>
-    <color name="color_secondary_orange_dark">#BF360C</color>
-    <color name="color_on_secondary">#FFFFFF</color>
-
-    <!-- ==================== TRẠNG THÁI ==================== -->
-    <color name="color_success">#00E676</color>
-    <color name="color_warning">#FFAB00</color>
-    <color name="color_error">#FF1744</color>
-
-    <!-- ==================== OVERLAY / BBOX / RADAR ==================== -->
-    <color name="color_overlay_dim">#B3000000</color>
-    <color name="color_bbox_yellow">#FFFFD600</color>
-    <color name="color_bbox_glow">#55FFD600</color>
-    <color name="color_bbox_label_bg">#CC000000</color>
-    <color name="color_radar_pulse">#66FFD600</color>
-    <color name="color_radar_idle">#33FFD600</color>
-
-    <!-- ==================== TƯƠNG PHẢN CỰC CAO ==================== -->
-    <color name="color_hc_background">#000000</color>
-    <color name="color_hc_text">#FFFFFF</color>
-    <color name="color_hc_accent">#FFEA00</color>
-    <color name="color_hc_border">#FFFFFF</color>
-
+    <!-- Quy tắc: nền trắng/pastel đi với chữ đen; nền xanh đậm đi với chữ trắng.
+         Xanh pastel chỉ dùng cho nền trang và trang trí, KHÔNG đặt chữ trắng lên. -->
+    <color name="color_blue_pastel">#A9CBEE</color>
+    <color name="color_blue_pastel_light">#DCEBFA</color>
+    <color name="color_blue_deep">#175187</color>
+    <color name="color_blue_deeper">#0B3563</color>
+    <color name="color_blue_navy">#06213F</color>
+    <color name="color_white">#FFFFFF</color>
+    <color name="color_black">#000000</color>
+    <color name="color_danger">#9B1C1C</color>
+    <color name="color_danger_pressed">#F9DEDE</color>
+    <color name="color_overlay_dim">#99000000</color>
 </resources>

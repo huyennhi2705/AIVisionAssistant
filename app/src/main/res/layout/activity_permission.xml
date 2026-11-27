@@ -1,54 +1,49 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:background="@color/color_background"
-    android:gravity="center"
-    android:padding="@dimen/spacing_l">
+    android:background="?attr/appPage"
+    android:fillViewport="true">
 
-    <TextView
-        android:id="@+id/tvPermissionTitle"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="@string/permission_title"
-        android:textColor="@color/color_text_secondary"
-        android:textSize="@dimen/text_huge"
-        android:textStyle="bold"
+        android:orientation="vertical"
         android:gravity="center"
-        android:layout_marginBottom="@dimen/spacing_l"/>
+        android:padding="@dimen/spacing_l">
 
-    <TextView
-        android:id="@+id/tvPermissionDescription"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="@string/permission_description"
-        android:textColor="@color/color_text_primary"
-        android:textSize="@dimen/text_body"
-        android:gravity="center"
-        android:lineSpacingMultiplier="1.4"
-        android:layout_marginBottom="@dimen/spacing_xl"/>
+        <LinearLayout style="@style/Card" android:gravity="center_horizontal" android:padding="@dimen/spacing_l">
+            <ImageView
+                android:layout_width="96dp"
+                android:layout_height="96dp"
+                android:padding="@dimen/spacing_m"
+                android:background="@drawable/bg_icon_well"
+                android:src="@drawable/ic_home_logo"
+                android:tint="@color/color_blue_navy"
+                android:importantForAccessibility="no"/>
+            <TextView
+                android:id="@+id/tvPermissionTitle"
+                style="@style/DetailRow"
+                android:text="@string/permission_title"
+                android:textSize="@dimen/text_xlarge"
+                android:textStyle="bold"
+                android:gravity="center"/>
+            <TextView
+                android:id="@+id/tvPermissionDescription"
+                style="@style/DetailRow"
+                android:text="@string/permission_description"
+                android:gravity="center"
+                android:lineSpacingMultiplier="1.3"/>
+        </LinearLayout>
 
-    <Button
-        android:id="@+id/btnGrantPermission"
-        android:layout_width="match_parent"
-        android:layout_height="@dimen/button_height_primary"
-        android:text="@string/permission_grant_button"
-        android:textColor="@color/color_on_primary"
-        android:textSize="@dimen/text_primary_button"
-        android:textStyle="bold"
-        android:background="@drawable/bg_button_primary"
-        android:contentDescription="@string/permission_grant_button"
-        android:layout_marginBottom="@dimen/spacing_m"/>
+        <android.widget.Button android:id="@+id/btnGrantPermission" style="@style/AppButtonPrimary"
+            android:minHeight="@dimen/button_height_primary"
+            android:textSize="@dimen/text_primary_button"
+            android:text="@string/permission_grant_button"/>
 
-    <Button
-        android:id="@+id/btnOpenSettings"
-        android:layout_width="match_parent"
-        android:layout_height="@dimen/button_height_secondary"
-        android:text="@string/permission_open_settings"
-        android:textColor="@color/color_on_secondary"
-        android:textSize="@dimen/text_secondary_button"
-        android:background="@drawable/bg_button_secondary_blue"
-        android:contentDescription="@string/permission_open_settings"
-        android:visibility="gone"/>
-</LinearLayout>
+        <android.widget.Button android:id="@+id/btnOpenSettings" style="@style/AppButtonOutline"
+            android:layout_marginTop="@dimen/spacing_m"
+            android:text="@string/permission_open_settings"
+            android:visibility="gone"/>
+    </LinearLayout>
+</ScrollView>

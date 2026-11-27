@@ -3,37 +3,16 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="@color/color_background"
+    android:background="?attr/appPage"
     android:padding="@dimen/spacing_m">
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="@dimen/spacing_m"
-        android:background="@drawable/bg_card"
-        android:layout_marginBottom="@dimen/spacing_m">
-
-        <TextView
-            android:id="@+id/tvStatSuccess"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:textColor="@color/color_text_primary"
-            android:textSize="@dimen/text_caption"/>
-
-        <TextView
-            android:id="@+id/tvStatAvg"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:textColor="@color/color_text_primary"
-            android:textSize="@dimen/text_caption"/>
-
-        <TextView
-            android:id="@+id/tvStatMost"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:textColor="@color/color_text_primary"
-            android:textSize="@dimen/text_caption"/>
+    <LinearLayout style="@style/Card">
+        <TextView android:id="@+id/tvStatSuccess" style="@style/DetailRow"
+            android:paddingVertical="@dimen/spacing_xs" android:textSize="@dimen/text_caption"/>
+        <TextView android:id="@+id/tvStatAvg" style="@style/DetailRow"
+            android:paddingVertical="@dimen/spacing_xs" android:textSize="@dimen/text_caption"/>
+        <TextView android:id="@+id/tvStatMost" style="@style/DetailRow"
+            android:paddingVertical="@dimen/spacing_xs" android:textSize="@dimen/text_caption"/>
     </LinearLayout>
 
     <androidx.recyclerview.widget.RecyclerView
@@ -48,18 +27,13 @@
         android:layout_height="0dp"
         android:layout_weight="1"
         android:gravity="center"
+        android:background="@drawable/bg_card"
         android:text="@string/history_empty"
-        android:textColor="@color/color_text_primary"
+        android:textColor="@color/color_black"
         android:textSize="@dimen/text_body"
         android:visibility="gone"/>
 
-    <Button
-        android:id="@+id/btnDeleteAll"
-        android:layout_width="match_parent"
-        android:layout_height="@dimen/button_height_secondary"
+    <android.widget.Button android:id="@+id/btnDeleteAll" style="@style/AppButtonDanger"
         android:layout_marginTop="@dimen/spacing_m"
-        android:text="@string/history_delete_all"
-        android:textColor="@color/color_on_secondary"
-        android:textSize="@dimen/text_secondary_button"
-        android:background="@drawable/bg_button_secondary_orange"/>
+        android:text="@string/history_delete_all"/>
 </LinearLayout>

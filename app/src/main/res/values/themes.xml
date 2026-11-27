@@ -1,45 +1,40 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Theme.AIVisionAssistant" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="appBlue">@color/color_blue_deep</item>
+        <item name="appBluePressed">@color/color_blue_deeper</item>
+        <item name="appPage">@color/color_blue_pastel_light</item>
+        <item name="appStroke">2dp</item>
 
-    <!--
-        Theme chính của ứng dụng.
-        Kế thừa MaterialComponents.NoActionBar vì:
-          - PermissionActivity không cần ActionBar (nút vàng lớn chiếm màn hình)
-          - MainActivity dùng MaterialToolbar thủ công trong layout
-        Nền đen tuyệt đối, chữ sáng để đảm bảo accessibility.
-    -->
-    <style name="Theme.AIVisionAssistant" parent="Theme.MaterialComponents.NoActionBar">
+        <item name="colorPrimary">@color/color_blue_deep</item>
+        <item name="colorPrimaryVariant">@color/color_blue_deeper</item>
+        <item name="colorOnPrimary">@color/color_white</item>
+        <item name="colorSecondary">@color/color_blue_deep</item>
+        <item name="colorSecondaryVariant">@color/color_blue_deeper</item>
+        <item name="colorOnSecondary">@color/color_white</item>
+        <item name="android:colorBackground">@color/color_white</item>
+        <item name="colorSurface">@color/color_white</item>
+        <item name="colorOnSurface">@color/color_black</item>
+        <item name="colorError">@color/color_danger</item>
+        <item name="android:textColorPrimary">@color/color_black</item>
+        <item name="android:textColorSecondary">@color/color_black</item>
 
-        <!-- Màu chủ đạo -->
-        <item name="colorPrimary">@color/color_primary</item>
-        <item name="colorPrimaryVariant">@color/color_primary_dark</item>
-        <item name="colorOnPrimary">@color/color_on_primary</item>
-
-        <item name="colorSecondary">@color/color_secondary_blue</item>
-        <item name="colorSecondaryVariant">@color/color_secondary_blue_dark</item>
-        <item name="colorOnSecondary">@color/color_on_secondary</item>
-
-        <!-- Nền & bề mặt -->
-        <item name="android:colorBackground">@color/color_background</item>
-        <item name="colorSurface">@color/color_surface</item>
-        <item name="colorOnSurface">@color/color_text_primary</item>
-        <item name="colorError">@color/color_error</item>
-
-        <!-- Chữ -->
-        <item name="android:textColorPrimary">@color/color_text_primary</item>
-        <item name="android:textColorSecondary">@color/color_text_secondary</item>
-        <item name="android:textColorHint">@color/color_text_secondary</item>
-
-        <!-- Cửa sổ -->
-        <item name="android:windowBackground">@color/color_background</item>
-        <item name="android:statusBarColor">@color/color_background</item>
-        <item name="android:navigationBarColor">@color/color_background</item>
+        <item name="android:windowBackground">@color/color_white</item>
+        <item name="android:statusBarColor">@color/color_blue_deep</item>
+        <item name="android:navigationBarColor">@color/color_blue_deep</item>
         <item name="android:windowLightStatusBar">false</item>
-        <item name="android:windowLightNavigationBar" tools:targetApi="27">false</item>
-
-        <!-- Không dùng hiệu ứng chuyển động phức tạp -->
-        <item name="android:windowAnimationStyle">@android:style/Animation.Activity</item>
-
+        <item name="android:forceDarkAllowed" tools:targetApi="29">false</item>
     </style>
 
+    <!-- Tuỳ chọn "Tương phản cực cao": xanh đậm hơn, viền dày hơn, nền trang trắng -->
+    <style name="Theme.AIVisionAssistant.Extreme">
+        <item name="appBlue">@color/color_blue_navy</item>
+        <item name="appBluePressed">@color/color_black</item>
+        <item name="appPage">@color/color_white</item>
+        <item name="appStroke">4dp</item>
+        <item name="colorPrimary">@color/color_blue_navy</item>
+        <item name="colorSecondary">@color/color_blue_navy</item>
+        <item name="android:statusBarColor">@color/color_blue_navy</item>
+        <item name="android:navigationBarColor">@color/color_blue_navy</item>
+    </style>
 </resources>

@@ -12,7 +12,7 @@ import java.util.List;
 
 public class ObjectGuidanceController {
 
-    private static final long MIN_INTERVAL_MS = 900L;
+    private static final long MIN_INTERVAL_MS = 3000L;
 
     private final Context ctx;
     private final TTSManager tts;

@@ -1,5 +1,7 @@
 package com.example.aivisionassistant.view.activity;
 
+import android.content.Context;
+import com.example.aivisionassistant.view.DisplayPrefs;
 import android.Manifest;
 import android.content.Intent;
 import android.content.pm.PackageManager;
@@ -51,7 +53,13 @@ public class PermissionActivity extends AppCompatActivity {
                     });
 
     @Override
+    protected void attachBaseContext(Context newBase) {
+        super.attachBaseContext(DisplayPrefs.wrap(newBase));
+    }
+
+    @Override
     protected void onCreate(Bundle savedInstanceState) {
+        DisplayPrefs.applyTheme(this);
         super.onCreate(savedInstanceState);
 
         if (PermissionUtils.hasAllPermissions(this)) {

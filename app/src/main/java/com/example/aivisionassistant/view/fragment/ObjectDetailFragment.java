@@ -64,7 +64,7 @@ public class ObjectDetailFragment extends Fragment {
                                 requireContext(),
                                 com.example.aivisionassistant.model.repository.SettingsRepository
                                         .getInstance(requireContext()));
-                dm.identifyObject(requireContext(), new com.example.aivisionassistant.callback.GeminiCallback() {
+                dm.askText(requireContext(), q, new com.example.aivisionassistant.callback.GeminiCallback() {
                     @Override public void onGeminiSuccess(String text) {
                         if (!isAdded()) return;
                         tvAnswer.setText(text);

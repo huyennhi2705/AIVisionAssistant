@@ -1,5 +1,7 @@
 package com.example.aivisionassistant.controller.ai;
 
+import android.os.Handler;
+import android.os.Looper;
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.util.Log;
@@ -35,6 +37,10 @@ public class DetectionManager {
     private final AtomicBoolean busy = new AtomicBoolean(false);
     private final DetectionRepository cache = DetectionRepository.getInstance();
 
+    private final Handler main = new Handler(Looper.getMainLooper());
+    private volatile Bitmap latestFrame; // ảnh camera mới nhất, dùng để gửi Gemini
+    private volatile boolean stopped = false;
+
     private String targetLabel = null;
     private int consecutiveFrames = 0;
     private String lastStableLabel = null;
@@ -64,6 +70,7 @@ public class DetectionManager {
         try {
             if (busy.getAndSet(true)) { proxy.close(); return; }
 
+            latestFrame = bmp;
             int viewW = bmp.getWidth(), viewH = bmp.getHeight();
             yolo.setConfidenceThreshold(settings.getConfidence());
             List<DetectionResult> all = yolo.detect(bmp, viewW, viewH);
@@ -94,10 +101,13 @@ public class DetectionManager {
             List<DetectionResult> out = (consecutiveFrames >= Constants.STABLE_FRAMES)
                     ? filtered : new ArrayList<>();
             cache.setLatest(out);
-            cb.onDetectionResult(out);
+            // Giao diện, radar và giọng đọc chỉ được cập nhật trên luồng chính
+            main.post(() -> { if (!stopped) cb.onDetectionResult(out); });
         } catch (Exception e) {
             Log.e(TAG, "handleFrame error", e);
-            cb.onDetectionError("Lỗi xử lý frame: " + e.getMessage());
+            main.post(() -> {
+                if (!stopped) cb.onDetectionError("Lỗi xử lý hình ảnh: " + e.getMessage());
+            });
         } finally {
             try { proxy.close(); } catch (Exception ignored) {}
             busy.set(false);
@@ -111,21 +121,36 @@ public class DetectionManager {
             cb.onGeminiError("Chế độ AI hiện tại là Offline. Vào Cài đặt để bật Hybrid nếu muốn dùng mô tả.");
             return;
         }
-        gemini.askWithImage(c.getString(R.string.gemini_system_prompt),
-                query != null ? query : c.getString(R.string.gemini_prompt_describe),
-                null, cb);
+        askWithFrame(c, query != null ? query : c.getString(R.string.gemini_prompt_describe), cb, 10);
     }
 
     public void readText(Context c, GeminiCallback cb) {
         if (!checkGeminiReady(c, cb)) return;
-        gemini.askWithImage(c.getString(R.string.gemini_system_prompt),
-                c.getString(R.string.gemini_prompt_read_text), null, cb);
+        askWithFrame(c, c.getString(R.string.gemini_prompt_read_text), cb, 10);
     }
 
     public void identifyObject(Context c, GeminiCallback cb) {
         if (!checkGeminiReady(c, cb)) return;
-        gemini.askWithImage(c.getString(R.string.gemini_system_prompt),
-                c.getString(R.string.gemini_prompt_identify), null, cb);
+        askWithFrame(c, c.getString(R.string.gemini_prompt_identify), cb, 10);
+    }
+
+    /** Hỏi bằng chữ, không kèm ảnh (dùng ở màn hình Chi tiết, nơi không có camera). */
+    public void askText(Context c, String question, GeminiCallback cb) {
+        if (!checkGeminiReady(c, cb)) return;
+        gemini.askWithImage(null, question + " Trả lời bằng tiếng Việt, tối đa 2 câu.", null, cb);
+    }
+
+    /** Chờ camera có ảnh (tối đa khoảng 5 giây) rồi gửi kèm câu hỏi. */
+    private void askWithFrame(Context c, String prompt, GeminiCallback cb, int retries) {
+        if (stopped) return;
+        Bitmap frame = latestFrame;
+        if (frame != null) {
+            gemini.askWithImage(c.getString(R.string.gemini_system_prompt), prompt, frame, cb);
+        } else if (retries > 0) {
+            main.postDelayed(() -> askWithFrame(c, prompt, cb, retries - 1), 500);
+        } else {
+            cb.onGeminiError("Chưa lấy được hình ảnh từ camera. Vui lòng thử lại.");
+        }
     }
 
     private boolean checkGeminiReady(Context c, GeminiCallback cb) {
@@ -141,6 +166,9 @@ public class DetectionManager {
     }
 
     public void stop() {
+        stopped = true;
+        main.removeCallbacksAndMessages(null);
+        latestFrame = null;
         if (analysis != null) analysis.clearAnalyzer();
         if (analyzer != null) analyzer.release();
         executor.shutdownNow();

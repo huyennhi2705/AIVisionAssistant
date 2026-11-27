@@ -22,10 +22,10 @@ public class NavigationManager {
         this.navController = navController;
     }
 
-    public void goHome()            { navigate(R.id.nav_home); }
-    public void goCamera()          { navigate(R.id.nav_camera); }
-    public void goHistory()         { navigate(R.id.nav_history); }
-    public void goSettings()        { navigate(R.id.nav_settings); }
+    public void goHome()            { navigate(R.id.homeFragment); }
+    public void goCamera()          { navigate(R.id.cameraFragment); }
+    public void goHistory()         { navigate(R.id.historyFragment); }
+    public void goSettings()        { navigate(R.id.settingsFragment); }
     public void goHelp()            { navigate(R.id.helpFragment); }
     public void goObjectDetail()    { navigate(R.id.objectDetailFragment); }
     public void goObjectDetail(long historyId) {

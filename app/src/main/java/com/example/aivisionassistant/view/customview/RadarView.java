@@ -29,10 +29,10 @@ public class RadarView extends View {
     }
 
     private void init() {
-        ringPaint.setColor(0x66FFD600);
+        ringPaint.setColor(0xFF175187);
         ringPaint.setStyle(Paint.Style.STROKE);
-        ringPaint.setStrokeWidth(4f);
-        centerPaint.setColor(0xFFFFD600);
+        ringPaint.setStrokeWidth(8f);
+        centerPaint.setColor(0xFF175187);
         centerPaint.setStyle(Paint.Style.FILL);
     }
 
@@ -84,13 +84,17 @@ public class RadarView extends View {
         float cy = getHeight() / 2f;
         float maxR = Math.min(cx, cy) - 4f;
 
-        canvas.drawCircle(cx, cy, 8f, centerPaint);
+        // Đĩa trắng phía sau để sóng xanh luôn nổi trên hình camera
+        centerPaint.setColor(0xFFFFFFFF);
+        canvas.drawCircle(cx, cy, Math.min(cx, cy), centerPaint);
+        centerPaint.setColor(0xFF175187);
+        canvas.drawCircle(cx, cy, 12f, centerPaint);
 
         if (!active) return;
         for (int i = 0; i < 3; i++) {
             float p = (phase + i / 3f) % 1f;
             float r = maxR * p;
-            int alpha = (int) (180 * (1f - p));
+            int alpha = (int) (255 * (1f - p * 0.6f));
             ringPaint.setAlpha(alpha);
             canvas.drawCircle(cx, cy, r, ringPaint);
         }

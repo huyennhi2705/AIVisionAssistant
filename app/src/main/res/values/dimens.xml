@@ -43,7 +43,7 @@
     <dimen name="bbox_label_padding">6dp</dimen>
 
     <!-- ==================== BOTTOM NAV ==================== -->
-    <dimen name="bottom_nav_height">80dp</dimen>
+    <dimen name="bottom_nav_height">88dp</dimen>
     <dimen name="bottom_nav_icon_size">28dp</dimen>
     <dimen name="bottom_nav_text_size">16sp</dimen>
 
@@ -57,5 +57,5 @@
     <dimen name="elevation_high">8dp</dimen>
     <dimen name="home_card_min_height">168dp</dimen>
     <dimen name="home_card_icon_size">40dp</dimen>
-    <dimen name="home_nav_text_size">13sp</dimen>
+    <dimen name="home_nav_text_size">14dp</dimen>
 </resources>

@@ -78,6 +78,8 @@ public class SettingsFragment extends Fragment {
 
     private void save() {
         UserSettings u = repo.get();
+        int oldContrast = u.getContrast();
+        int oldFontScale = u.getFontScale();
         u.setTtsSpeed(rgTtsSpeed.getCheckedRadioButtonId() == R.id.rbSpeedSlow ? 0.8f
                 : rgTtsSpeed.getCheckedRadioButtonId() == R.id.rbSpeedFast ? 1.5f : 1.0f);
         int fid = rgFeedback.getCheckedRadioButtonId();
@@ -105,5 +107,8 @@ public class SettingsFragment extends Fragment {
         tts.setSpeed(u.getTtsSpeed());
         tts.speak(getString(R.string.settings_saved), true);
         Toast.makeText(requireContext(), R.string.settings_saved, Toast.LENGTH_SHORT).show();
+        if (u.getContrast() != oldContrast || u.getFontScale() != oldFontScale) {
+            requireActivity().recreate(); // áp dụng ngay cỡ chữ / tương phản mới
+        }
     }
 }

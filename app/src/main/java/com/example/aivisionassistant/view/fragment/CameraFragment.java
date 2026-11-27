@@ -60,6 +60,7 @@ public class CameraFragment extends Fragment {
 
     private boolean detecting = true;
     private boolean recognizeOnly = false;
+    private long holdUntil = 0; // giữ thông báo AI, không để kết quả quét ghi đè
 
     private final ActivityResultLauncher<String[]> permLauncher =
             registerForActivityResult(new ActivityResultContracts.RequestMultiplePermissions(), r -> {
@@ -108,7 +109,7 @@ public class CameraFragment extends Fragment {
         checkPermissionAndStart();
 
         if (recognizeOnly) {
-            tts.speak(getString(R.string.gemini_prompt_describe), true);
+            showMessage("Đang mô tả xung quanh.");
             triggerRecognizeAround();
         }
     }
@@ -161,6 +162,10 @@ public class CameraFragment extends Fragment {
                 public void onDetectionResult(List<DetectionResult> results) {
                     if (!isAdded() || overlayView == null) return;
                     if (!detecting) return;
+                    if (System.currentTimeMillis() < holdUntil) {
+                        overlayView.setDetections(results);
+                        return;
+                    }
                     overlayView.setDetections(results);
                     guidanceController.updateResults(results);
                     if (results.isEmpty()) {
@@ -193,62 +198,61 @@ public class CameraFragment extends Fragment {
     }
 
     private void triggerRecognizeAround() {
-        // Gọi Gemini với prompt "xung quanh có gì"
-        detectionManager.describeScene(requireContext(), getString(R.string.gemini_prompt_describe),
-                new GeminiCallback() {
-                    @Override public void onGeminiSuccess(String text) {
-                        if (isAdded()) {
-                            tts.speak(text, true);
-                            tvStatus.setText(text);
-                        }
-                    }
-                    @Override public void onGeminiError(String message) {
-                        if (isAdded()) {
-                            tts.speak(message, true);
-                            tvStatus.setText(message);
-                        }
-                    }
-                });
+        detectionManager.describeScene(requireContext(),
+                getString(R.string.gemini_prompt_describe), geminiCb());
+    }
+
+    /** Hiện và đọc một thông báo, giữ trên màn hình đủ lâu để nghe hết. */
+    private void showMessage(String text) {
+        holdUntil = System.currentTimeMillis() + Math.max(4000L, text.length() * 90L);
+        tvStatus.setText(text);
+        tts.speak(text, true);
     }
 
     private void startVoiceCommand() {
         tts.stop();
         tvStatus.setText(R.string.camera_status_listening);
         tts.speak(getString(R.string.voice_prompt), true);
-        speech.startListening(new SpeechCallback() {
-            @Override public void onReadyForSpeech() {}
-            @Override public void onSpeechResult(String text) {
-                if (!isAdded()) return;
-                tvStatus.setText(text);
-                // Nếu câu lệnh chứa "xung quanh", "đây là gì", "đọc" → Gemini
-                String lower = text.toLowerCase();
-                if (lower.contains("xung quanh") || lower.contains("mô tả")) {
-                    detectionManager.describeScene(requireContext(), text, geminiCb());
-                } else if (lower.contains("đọc")) {
-                    detectionManager.readText(requireContext(), geminiCb());
-                } else if (lower.contains("đây là") || lower.contains("vật gì")) {
-                    detectionManager.identifyObject(requireContext(), geminiCb());
-                } else {
-                    // Tìm đồ vật bằng YOLO
-                    detectionManager.setTargetLabel(text);
-                    tts.speak("Đang tìm " + text, true);
+        holdUntil = System.currentTimeMillis() + 12000L;
+        // Đợi máy đọc xong lời nhắc rồi mới nghe, tránh micro thu lại chính giọng của máy
+        tvStatus.postDelayed(() -> {
+            if (!isAdded()) return;
+            speech.startListening(new SpeechCallback() {
+                @Override public void onReadyForSpeech() {}
+                @Override public void onSpeechResult(String text) {
+                    if (!isAdded()) return;
+                    holdUntil = 0;
+                    tvStatus.setText(text);
+                    // Nếu câu lệnh chứa "xung quanh", "đây là gì", "đọc" → Gemini
+                    String lower = text.toLowerCase();
+                    if (lower.contains("xung quanh") || lower.contains("mô tả")) {
+                        detectionManager.describeScene(requireContext(), text, geminiCb());
+                    } else if (lower.contains("đọc")) {
+                        detectionManager.readText(requireContext(), geminiCb());
+                    } else if (lower.contains("đây là") || lower.contains("vật gì")) {
+                        detectionManager.identifyObject(requireContext(), geminiCb());
+                    } else {
+                        // Tìm đồ vật bằng YOLO
+                        detectionManager.setTargetLabel(text);
+                        showMessage("Đang tìm " + text);
+                    }
                 }
-            }
-            @Override public void onSpeechError(int code, String msg) {
-                if (isAdded()) tts.speak(msg, true);
-            }
-            @Override public void onSpeechEnd() { tvStatus.setText(R.string.camera_status_scanning); }
-            @Override public void onRmsChanged(float rms) {}
-        });
+                @Override public void onSpeechError(int code, String msg) {
+                    if (isAdded()) showMessage(msg);
+                }
+                @Override public void onSpeechEnd() {}
+                @Override public void onRmsChanged(float rms) {}
+            });
+        }, 2500);
     }
 
     private GeminiCallback geminiCb() {
         return new GeminiCallback() {
             @Override public void onGeminiSuccess(String text) {
-                if (isAdded()) { tts.speak(text, true); tvStatus.setText(text); }
+                if (isAdded()) showMessage(text);
             }
             @Override public void onGeminiError(String message) {
-                if (isAdded()) { tts.speak(message, true); tvStatus.setText(message); }
+                if (isAdded()) showMessage(message);
             }
         };
     }

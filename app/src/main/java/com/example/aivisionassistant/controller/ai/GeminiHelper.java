@@ -27,12 +27,12 @@ public class GeminiHelper {
 
     private static final String TAG = "GeminiHelper";
     private static final String ENDPOINT =
-            "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=";
+            "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent";
     private static final MediaType JSON = MediaType.get("application/json; charset=utf-8");
 
     private final OkHttpClient client = new OkHttpClient.Builder()
             .connectTimeout(10, TimeUnit.SECONDS)
-            .readTimeout(20, TimeUnit.SECONDS)
+            .readTimeout(40, TimeUnit.SECONDS)
             .build();
     private final Handler main = new Handler(Looper.getMainLooper());
 
@@ -76,7 +76,8 @@ public class GeminiHelper {
             root.put("contents", contents);
 
             Request request = new Request.Builder()
-                    .url(ENDPOINT + BuildConfig.GEMINI_API_KEY)
+                    .url(ENDPOINT)
+                    .header("x-goog-api-key", BuildConfig.GEMINI_API_KEY.trim())
                     .post(RequestBody.create(root.toString(), JSON))
                     .build();
 
@@ -88,7 +89,9 @@ public class GeminiHelper {
                     try {
                         String body = response.body() != null ? response.body().string() : "";
                         if (!response.isSuccessful()) {
-                            main.post(() -> cb.onGeminiError("Gemini trả về mã lỗi: " + response.code()));
+                            int code = response.code();
+                            Log.e(TAG, "HTTP " + code + ": " + body);
+                            main.post(() -> cb.onGeminiError(describeError(code)));
                             return;
                         }
                         String text = parseResponse(body);
@@ -102,6 +105,21 @@ public class GeminiHelper {
             Log.e(TAG, "build request failed", e);
             cb.onGeminiError("Không thể chuẩn bị yêu cầu Gemini: " + e.getMessage());
         }
+    }
+
+    private String describeError(int code) {
+        String reason;
+        switch (code) {
+            case 400: reason = "Yêu cầu không hợp lệ hoặc API key sai."; break;
+            case 401:
+            case 403: reason = "API key không được phép sử dụng."; break;
+            case 404: reason = "Không tìm thấy mô hình AI."; break;
+            case 429: reason = "Đã hết lượt sử dụng. Hãy thử lại sau."; break;
+            case 500:
+            case 503: reason = "Máy chủ đang bận. Hãy thử lại sau."; break;
+            default:  reason = "Không thể lấy phản hồi từ AI.";
+        }
+        return reason + " Mã lỗi " + code + ".";
     }
 
     private String parseResponse(String body) {

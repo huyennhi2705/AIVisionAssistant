@@ -5,15 +5,15 @@
     android:id="@+id/mainRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/color_background">
+    android:background="?attr/appBlue">
 
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbar"
         android:layout_width="0dp"
         android:layout_height="@dimen/toolbar_height"
-        android:background="@color/color_surface"
-        app:titleTextColor="@color/color_text_primary"
-        app:titleTextAppearance="@style/TextAppearance.MaterialComponents.Headline6"
+        android:background="?attr/appBlue"
+        app:titleTextColor="@color/color_white"
+        app:titleTextAppearance="@style/TextAppearance.AIVision.Toolbar"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"/>
@@ -33,8 +33,8 @@
     <View
         android:id="@+id/navDivider"
         android:layout_width="0dp"
-        android:layout_height="@dimen/border_width"
-        android:background="@color/color_divider"
+        android:layout_height="@dimen/border_width_thick"
+        android:background="@color/color_blue_pastel"
         android:importantForAccessibility="no"
         app:layout_constraintBottom_toTopOf="@id/bottomNav"
         app:layout_constraintStart_toStartOf="parent"
@@ -44,12 +44,13 @@
         android:id="@+id/bottomNav"
         android:layout_width="0dp"
         android:layout_height="@dimen/bottom_nav_height"
-        android:background="@color/color_surface"
+        android:background="?attr/appBlue"
         app:elevation="@dimen/elevation_high"
         app:itemBackground="@drawable/bg_nav_item"
+        app:itemRippleColor="@color/color_blue_pastel"
         app:itemIconSize="@dimen/bottom_nav_icon_size"
-        app:itemIconTint="@color/bottom_nav_color_selector"
-        app:itemTextColor="@color/bottom_nav_color_selector"
+        app:itemIconTint="@color/bottom_nav_item"
+        app:itemTextColor="@color/bottom_nav_item"
         app:itemTextAppearanceActive="@style/TextAppearance.AIVision.BottomNav"
         app:itemTextAppearanceInactive="@style/TextAppearance.AIVision.BottomNav"
         app:labelVisibilityMode="labeled"

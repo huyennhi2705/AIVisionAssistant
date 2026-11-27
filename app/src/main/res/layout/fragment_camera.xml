@@ -4,7 +4,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/color_background">
+    android:background="@color/color_black">
 
     <androidx.camera.view.PreviewView
         android:id="@+id/previewView"
@@ -26,22 +26,6 @@
         app:layout_constraintStart_toStartOf="@id/previewView"
         app:layout_constraintEnd_toEndOf="@id/previewView"/>
 
-    <TextView
-        android:id="@+id/tvStatus"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_margin="@dimen/spacing_m"
-        android:paddingHorizontal="@dimen/spacing_m"
-        android:paddingVertical="@dimen/spacing_s"
-        android:background="@drawable/bg_overlay_status"
-        android:text="@string/camera_status_idle"
-        android:textColor="@color/color_primary"
-        android:textSize="@dimen/text_body"
-        android:textStyle="bold"
-        android:contentDescription="@string/camera_status_idle"
-        app:layout_constraintTop_toTopOf="@id/previewView"
-        app:layout_constraintStart_toStartOf="parent"/>
-
     <com.example.aivisionassistant.view.customview.RadarView
         android:id="@+id/radarView"
         android:layout_width="96dp"
@@ -56,50 +40,55 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:background="@color/color_surface"
+        android:background="?attr/appPage"
         android:padding="@dimen/spacing_m"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
-        <Button
-            android:id="@+id/btnVoice"
+        <!-- Trạng thái / mô tả AI: nằm ngoài khung hình, cuộn được khi dài -->
+        <ScrollView
             android:layout_width="match_parent"
-            android:layout_height="@dimen/button_height_secondary"
-            android:text="@string/camera_button_voice"
-            android:textColor="@color/color_on_primary"
-            android:textSize="@dimen/text_secondary_button"
-            android:textStyle="bold"
-            android:background="@drawable/bg_button_primary"
-            android:contentDescription="@string/camera_button_voice"/>
+            android:layout_height="96dp"
+            android:layout_marginBottom="@dimen/spacing_s"
+            android:background="@drawable/bg_overlay_status">
+
+            <TextView
+                android:id="@+id/tvStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="@dimen/spacing_m"
+                android:accessibilityLiveRegion="polite"
+                android:text="@string/camera_status_idle"
+                android:textColor="@color/color_black"
+                android:textSize="@dimen/text_body"
+                android:textStyle="bold"/>
+        </ScrollView>
+
+        <android.widget.Button android:id="@+id/btnVoice" style="@style/AppButtonPrimary"
+            android:text="@string/camera_button_voice"/>
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/spacing_s"
+            android:baselineAligned="false"
             android:orientation="horizontal">
 
-            <Button
-                android:id="@+id/btnToggle"
+            <android.widget.Button android:id="@+id/btnToggle" style="@style/AppButtonOutline"
                 android:layout_width="0dp"
-                android:layout_height="@dimen/button_height_secondary"
+                android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:layout_marginEnd="@dimen/spacing_s"
-                android:text="@string/camera_button_stop"
-                android:textColor="@color/color_on_secondary"
-                android:textSize="@dimen/text_secondary_button"
-                android:background="@drawable/bg_button_secondary_blue"
-                android:contentDescription="@string/camera_button_stop"/>
+                android:textSize="@dimen/text_body"
+                android:text="@string/camera_button_stop"/>
 
-            <Button
-                android:id="@+id/btnBack"
+            <android.widget.Button android:id="@+id/btnBack" style="@style/AppButtonOutline"
                 android:layout_width="0dp"
-                android:layout_height="@dimen/button_height_secondary"
+                android:layout_height="match_parent"
                 android:layout_weight="1"
+                android:textSize="@dimen/text_body"
                 android:text="@string/camera_button_back"
-                android:textColor="@color/color_on_secondary"
-                android:textSize="@dimen/text_secondary_button"
-                android:background="@drawable/bg_button_secondary_orange"
                 android:contentDescription="@string/cd_back_button"/>
         </LinearLayout>
     </LinearLayout>
