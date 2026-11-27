@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Cấu hình backup cho Android 11 trở xuống.
+    Chỉ backup SharedPreferences (cài đặt người dùng).
+    Loại trừ database lịch sử để tránh backup nặng.
+-->
+<full-backup-content>
+    <include
+        domain="sharedpref"
+        path="." />
+    <exclude
+        domain="database"
+        path="scan_history.db" />
+</full-backup-content>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/homeFragment">
+
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.example.aivisionassistant.view.fragment.HomeFragment"
+        android:label="@string/app_name">
+        <action android:id="@+id/action_home_to_camera"
+            app:destination="@id/cameraFragment"/>
+        <action android:id="@+id/action_home_to_history"
+            app:destination="@id/historyFragment"/>
+        <action android:id="@+id/action_home_to_settings"
+            app:destination="@id/settingsFragment"/>
+        <action android:id="@+id/action_home_to_help"
+            app:destination="@id/helpFragment"/>
+    </fragment>
+
+    <fragment
+        android:id="@+id/cameraFragment"
+        android:name="com.example.aivisionassistant.view.fragment.CameraFragment"
+        android:label="@string/camera_title">
+        <action android:id="@+id/action_camera_to_detail"
+            app:destination="@id/objectDetailFragment"/>
+    </fragment>
+
+    <fragment
+        android:id="@+id/historyFragment"
+        android:name="com.example.aivisionassistant.view.fragment.HistoryFragment"
+        android:label="@string/history_title">
+        <action android:id="@+id/action_history_to_detail"
+            app:destination="@id/objectDetailFragment"/>
+    </fragment>
+
+    <fragment
+        android:id="@+id/settingsFragment"
+        android:name="com.example.aivisionassistant.view.fragment.SettingsFragment"
+        android:label="@string/settings_title"/>
+
+    <fragment
+        android:id="@+id/objectDetailFragment"
+        android:name="com.example.aivisionassistant.view.fragment.ObjectDetailFragment"
+        android:label="@string/object_detail_title">
+        <argument
+            android:name="historyId"
+            app:argType="long"
+            android:defaultValue="-1L"/>
+    </fragment>
+
+    <fragment
+        android:id="@+id/helpFragment"
+        android:name="com.example.aivisionassistant.view.fragment.HelpFragment"
+        android:label="@string/help_title"/>
+
+</navigation>

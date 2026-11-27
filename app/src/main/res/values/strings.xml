@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="app_name">AI Vision Assistant</string>
+
+    <!-- ============================================================
+         PERMISSION
+         ============================================================ -->
+    <string name="permission_title">AI Vision Assistant</string>
+    <string name="permission_description">Ứng dụng cần quyền Camera để nhận diện vật thể và quyền Micro để bạn ra lệnh bằng giọng nói.</string>
+    <string name="permission_grant_button">CHẠM ĐỂ CẤP QUYỀN</string>
+    <string name="permission_welcome_tts">Chào mừng bạn. Để ứng dụng tìm đồ vật giúp bạn, hãy chạm vào nút màu vàng lớn ở giữa màn hình, sau đó chọn Cho phép.</string>
+    <string name="permission_denied_tts">Bạn vừa từ chối quyền truy cập. Ứng dụng cần quyền Camera và Micro để hoạt động. Hãy vào phần Cài đặt ứng dụng để bật các quyền cần thiết.</string>
+    <string name="permission_denied_permanent_tts">Bạn đã từ chối vĩnh viễn. Ứng dụng sẽ mở phần cài đặt để bạn bật quyền Camera và Micro.</string>
+    <string name="permission_open_settings">MỞ CÀI ĐẶT ỨNG DỤNG</string>
+
+    <!-- ============================================================
+         HOME
+         ============================================================ -->
+    <string name="home_greeting">Xin chào. Tôi có thể giúp gì cho bạn?</string>
+    <string name="home_greeting_tts">Xin chào. Tôi là trợ lý AI Vision. Bạn muốn tìm đồ vật, nhận diện xung quanh, xem lịch sử hay mở cài đặt?</string>
+    <string name="home_button_find_object">BẮT ĐẦU TÌM ĐỒ VẬT</string>
+    <string name="home_button_recognize">NHẬN DIỆN XUNG QUANH</string>
+    <string name="home_button_history">LỊCH SỬ TÌM KIẾM</string>
+    <string name="home_button_settings">CÀI ĐẶT</string>
+    <string name="home_button_help">HƯỚNG DẪN SỬ DỤNG</string>
+
+    <!-- ============================================================
+         CAMERA
+         ============================================================ -->
+    <string name="camera_title">Nhận diện và tìm đồ vật</string>
+    <string name="camera_button_voice">NÓI ĐỂ TÌM ĐỒ</string>
+    <string name="camera_button_stop">DỪNG NHẬN DIỆN</string>
+    <string name="camera_button_start">BẮT ĐẦU NHẬN DIỆN</string>
+    <string name="camera_button_back">QUAY LẠI</string>
+    <string name="camera_status_scanning">Đang quét…</string>
+    <string name="camera_status_idle">Sẵn sàng</string>
+    <string name="camera_status_listening">Đang nghe… Hãy nói tên đồ vật bạn muốn tìm</string>
+    <string name="camera_status_no_detection">Chưa thấy vật thể nào</string>
+    <string name="camera_status_permission_missing">Thiếu quyền Camera hoặc Micro</string>
+    <string name="camera_status_torch_on">Đèn đã bật</string>
+    <string name="camera_status_torch_off">Đèn đã tắt</string>
+    <string name="camera_move_slower">Bạn đang di chuyển hơi nhanh, hãy quét chậm lại.</string>
+    <string name="camera_sos_hold_hint">Giữ 3 giây để gọi trợ giúp</string>
+    <string name="camera_sos_confirm">Bạn có chắc muốn gọi cho người thân không?</string>
+    <string name="camera_sos_no_number">Bạn chưa cài số điện thoại người thân trong phần Cài đặt.</string>
+    <string name="camera_sos_starting">Đang mở trình gọi điện…</string>
+
+    <!-- ============================================================
+         VOICE / SPEECH
+         ============================================================ -->
+    <string name="voice_prompt">Hãy nói tên đồ vật bạn muốn tìm</string>
+    <string name="voice_error_no_match">Tôi không nghe rõ. Vui lòng thử lại.</string>
+    <string name="voice_error_network">Không có kết nối mạng. Vui lòng kiểm tra và thử lại.</string>
+    <string name="voice_error_unavailable">Thiết bị không hỗ trợ nhận dạng giọng nói.</string>
+    <string name="voice_error_busy">Hệ thống đang bận. Vui lòng thử lại sau.</string>
+    <string name="voice_error_audio">Không thu được âm thanh. Vui lòng thử lại.</string>
+    <string name="voice_error_client">Lỗi máy khách. Vui lòng thử lại.</string>
+    <string name="voice_error_server">Lỗi máy chủ nhận dạng. Vui lòng thử lại.</string>
+
+    <!-- ============================================================
+         GUIDANCE
+         ============================================================ -->
+    <string name="guidance_left">Lệch trái</string>
+    <string name="guidance_right">Lệch phải</string>
+    <string name="guidance_ahead">Thẳng phía trước</string>
+    <string name="guidance_far">Vật thể ở xa</string>
+    <string name="guidance_approaching">Đang lại gần</string>
+    <string name="guidance_near">Vật thể ở gần tầm tay</string>
+    <string name="guidance_reached">Chạm tới rồi!</string>
+    <string name="guidance_hand_left">Dịch tay sang trái</string>
+    <string name="guidance_hand_right">Dịch tay sang phải</string>
+    <string name="guidance_hand_up">Nâng tay lên</string>
+    <string name="guidance_hand_down">Hạ tay xuống</string>
+
+    <!-- ============================================================
+         HISTORY
+         ============================================================ -->
+    <string name="history_title">Lịch sử tìm kiếm</string>
+    <string name="history_empty">Chưa có lịch sử tìm kiếm.</string>
+    <string name="history_delete_all">XÓA TOÀN BỘ</string>
+    <string name="history_delete_one">XÓA</string>
+    <string name="history_delete_confirm">Bạn có chắc muốn xóa toàn bộ lịch sử?</string>
+    <string name="history_status_success">Đã tìm thấy</string>
+    <string name="history_status_failed">Chưa tìm thấy</string>
+    <string name="history_stat_success_count">Số lần tìm thành công</string>
+    <string name="history_stat_avg_time">Thời gian trung bình</string>
+    <string name="history_stat_most_found">Vật thể tìm nhiều nhất</string>
+    <string name="history_item_format">Lần cuối thấy %1$s lúc %2$s, %3$s</string>
+
+    <!-- ============================================================
+         SETTINGS
+         ============================================================ -->
+    <string name="settings_title">Cài đặt trợ năng</string>
+    <string name="settings_section_tts">Giọng đọc</string>
+    <string name="settings_tts_speed">Tốc độ giọng đọc</string>
+    <string name="settings_tts_speed_slow">Chậm</string>
+    <string name="settings_tts_speed_normal">Bình thường</string>
+    <string name="settings_tts_speed_fast">Nhanh</string>
+
+    <string name="settings_section_feedback">Phản hồi</string>
+    <string name="settings_feedback_mode">Chế độ phản hồi</string>
+    <string name="settings_feedback_all">Giọng nói, bíp và rung</string>
+    <string name="settings_feedback_audio_haptic">Chỉ bíp và rung</string>
+    <string name="settings_feedback_voice_only">Chỉ giọng nói</string>
+
+    <string name="settings_section_camera">Camera và AI</string>
+    <string name="settings_auto_torch">Tự động bật đèn khi thiếu sáng</string>
+    <string name="settings_confidence_threshold">Ngưỡng tin cậy</string>
+    <string name="settings_ai_mode">Chế độ AI</string>
+    <string name="settings_ai_offline">Chỉ Offline</string>
+    <string name="settings_ai_hybrid">Hybrid (Offline + Cloud)</string>
+    <string name="settings_ai_cloud_preferred">Ưu tiên Cloud khi cần</string>
+
+    <string name="settings_section_sos">SOS</string>
+    <string name="settings_sos_phone">Số điện thoại người thân</string>
+    <string name="settings_sos_phone_hint">Ví dụ: 0912345678</string>
+    <string name="settings_save">LƯU</string>
+    <string name="settings_saved">Đã lưu</string>
+    <string name="settings_invalid_phone">Số điện thoại không hợp lệ</string>
+
+    <string name="settings_section_display">Hiển thị</string>
+    <string name="settings_contrast_mode">Chế độ tương phản</string>
+    <string name="settings_contrast_high">Tương phản cao</string>
+    <string name="settings_contrast_extreme">Tương phản cực cao</string>
+    <string name="settings_font_size">Cỡ chữ</string>
+    <string name="settings_font_large">Lớn</string>
+    <string name="settings_font_xlarge">Rất lớn</string>
+    <string name="settings_font_xxlarge">Cực lớn</string>
+
+    <!-- ============================================================
+         OBJECT DETAIL
+         ============================================================ -->
+    <string name="object_detail_title">Chi tiết nhận diện</string>
+    <string name="object_detail_label">Tên vật thể</string>
+    <string name="object_detail_confidence">Độ tin cậy</string>
+    <string name="object_detail_direction">Hướng</string>
+    <string name="object_detail_distance">Khoảng cách</string>
+    <string name="object_detail_source">Nguồn</string>
+    <string name="object_detail_time">Thời gian</string>
+    <string name="object_detail_ask_gemini">HỎI THÊM VỀ VẬT NÀY</string>
+    <string name="object_detail_repeat">ĐỌC LẠI</string>
+
+    <!-- ============================================================
+         HELP
+         ============================================================ -->
+    <string name="help_title">Hướng dẫn sử dụng</string>
+    <string name="help_intro">Ứng dụng AI Vision Assistant giúp bạn tìm đồ vật, nhận diện vật thể và hiểu môi trường xung quanh.</string>
+    <string name="help_step_1_title">Bước 1: Cấp quyền</string>
+    <string name="help_step_1_body">Khi mở ứng dụng lần đầu, hãy chạm vào nút vàng lớn và chọn Cho phép Camera và Micro.</string>
+    <string name="help_step_2_title">Bước 2: Bắt đầu tìm đồ vật</string>
+    <string name="help_step_2_body">Từ trang chủ, chạm BẮT ĐẦU TÌM ĐỒ VẬT, rồi nói tên đồ vật bạn muốn tìm hoặc chạm vào màn hình để ra lệnh bằng giọng nói.</string>
+    <string name="help_step_3_title">Bước 3: Làm theo hướng dẫn</string>
+    <string name="help_step_3_body">Ứng dụng sẽ đọc hướng trái, phải, hoặc phía trước và mức độ gần của vật thể. Rung và bíp sẽ thay đổi theo khoảng cách.</string>
+    <string name="help_step_4_title">Bước 4: Nhận diện xung quanh</string>
+    <string name="help_step_4_body">Từ trang chủ, chạm NHẬN DIỆN XUNG QUANH để nghe mô tả môi trường và các vật thể đang có.</string>
+    <string name="help_step_5_title">Bước 5: SOS khẩn cấp</string>
+    <string name="help_step_5_body">Trong màn hình camera, giữ ngón tay 3 giây để gọi cho người thân đã lưu trong Cài đặt.</string>
+    <string name="help_tips_title">Mẹo sử dụng</string>
+    <string name="help_tips_body">• Di chuyển máy chậm rãi để nhận diện chính xác hơn.\n• Giữ khoảng cách 30 đến 100 cm với vật thể.\n• Đảm bảo đủ ánh sáng hoặc bật đèn flash tự động trong Cài đặt.\n• Bạn không cần bật TalkBack để dùng ứng dụng — mọi thao tác đều được đọc to.</string>
+
+    <!-- ============================================================
+         COMMON
+         ============================================================ -->
+    <string name="common_ok">OK</string>
+    <string name="common_cancel">HỦY</string>
+    <string name="common_confirm">XÁC NHẬN</string>
+    <string name="common_back">QUAY LẠI</string>
+    <string name="common_loading">Đang xử lý…</string>
+    <string name="common_error">Đã xảy ra lỗi</string>
+    <string name="common_retry">THỬ LẠI</string>
+    <string name="common_yes">CÓ</string>
+    <string name="common_no">KHÔNG</string>
+    <string name="common_close">ĐÓNG</string>
+
+    <!-- ============================================================
+         ACCESSIBILITY contentDescription
+         ============================================================ -->
+    <string name="cd_home_tab">Trang chủ</string>
+    <string name="cd_camera_tab">Camera nhận diện</string>
+    <string name="cd_history_tab">Lịch sử</string>
+    <string name="cd_settings_tab">Cài đặt</string>
+    <string name="cd_camera_preview">Khung hình camera. Chạm một lần để ra lệnh bằng giọng nói. Giữ ba giây để gọi SOS.</string>
+    <string name="cd_overlay">Lớp phủ hiển thị khung nhận diện vật thể</string>
+    <string name="cd_radar">Chỉ báo khoảng cách bằng hình ảnh</string>
+    <string name="cd_history_item">Bản ghi lịch sử</string>
+    <string name="cd_back_button">Quay lại màn hình trước</string>
+
+    <!-- ============================================================
+         GEMINI
+         ============================================================ -->
+    <string name="gemini_prompt_describe">Hãy mô tả ngắn gọn những gì bạn thấy trong ảnh, tập trung vào các vật thể và vị trí tương đối trái phải giữa.</string>
+    <string name="gemini_prompt_read_text">Hãy đọc nội dung văn bản có trong ảnh.</string>
+    <string name="gemini_prompt_identify">Hãy cho biết vật thể chính trong ảnh là gì.</string>
+    <string name="gemini_no_internet">Không có kết nối Internet. Không thể dùng tính năng AI trực tuyến.</string>
+    <string name="gemini_no_api_key">Chưa cấu hình Gemini API Key. Tính năng AI trực tuyến tạm thời bị vô hiệu hoá.</string>
+    <string name="gemini_error_generic">Không thể lấy phản hồi từ AI trực tuyến. Vui lòng thử lại.</string>
+    <string name="gemini_system_prompt">Bạn là trợ lý AI hỗ trợ người khiếm thị và người có thị lực kém. Hãy phân tích hình ảnh và trả lời bằng tiếng Việt. Sử dụng câu ngắn, dễ hiểu, tối đa 2 câu. Ưu tiên mô tả vật thể, vị trí tương đối trái phải giữa và các vật thể làm mốc. Không được khẳng định những chi tiết không thể xác định chắc chắn từ hình ảnh. Nếu không nhìn rõ, hãy nói rõ rằng bạn chưa thể xác định.</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+
+</resources>

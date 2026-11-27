@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Cấu hình cho Android 12 (API 31) trở lên.
+    Áp dụng cho cả cloud backup và device-to-device transfer.
+-->
+<data-extraction-rules>
+    <cloud-backup>
+        <include
+            domain="sharedpref"
+            path="." />
+        <exclude
+            domain="database"
+            path="scan_history.db" />
+    </cloud-backup>
+    <device-transfer>
+        <include
+            domain="sharedpref"
+            path="." />
+        <exclude
+            domain="database"
+            path="scan_history.db" />
+    </device-transfer>
+</data-extraction-rules>

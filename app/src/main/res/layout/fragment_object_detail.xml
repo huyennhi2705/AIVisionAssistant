@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/color_background"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/spacing_m">
+
+        <TextView
+            android:id="@+id/tvDetailLabel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/color_text_secondary"
+            android:textSize="@dimen/text_huge"
+            android:textStyle="bold"
+            android:layout_marginBottom="@dimen/spacing_m"/>
+
+        <TextView android:id="@+id/tvDetailConfidence" style="@style/DetailRow"/>
+        <TextView android:id="@+id/tvDetailDirection" style="@style/DetailRow"/>
+        <TextView android:id="@+id/tvDetailDistance" style="@style/DetailRow"/>
+        <TextView android:id="@+id/tvDetailSource" style="@style/DetailRow"/>
+        <TextView android:id="@+id/tvDetailTime" style="@style/DetailRow"/>
+
+        <Button
+            android:id="@+id/btnRepeat"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/button_height_secondary"
+            android:layout_marginTop="@dimen/spacing_l"
+            android:text="@string/object_detail_repeat"
+            android:textColor="@color/color_on_primary"
+            android:textSize="@dimen/text_secondary_button"
+            android:textStyle="bold"
+            android:background="@drawable/bg_button_primary"/>
+
+        <Button
+            android:id="@+id/btnAskGemini"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/button_height_secondary"
+            android:layout_marginTop="@dimen/button_margin_between"
+            android:text="@string/object_detail_ask_gemini"
+            android:textColor="@color/color_on_secondary"
+            android:textSize="@dimen/text_secondary_button"
+            android:background="@drawable/bg_button_secondary_blue"/>
+
+        <TextView
+            android:id="@+id/tvGeminiAnswer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_m"
+            android:textColor="@color/color_text_primary"
+            android:textSize="@dimen/text_body"
+            android:lineSpacingMultiplier="1.3"/>
+    </LinearLayout>
+</ScrollView>

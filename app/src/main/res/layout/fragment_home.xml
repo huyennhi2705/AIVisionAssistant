@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/color_hc_border"
+    android:clipToPadding="false"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/spacing_m">
+
+        <!-- A. Header -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="@dimen/icon_size_large"
+                android:layout_height="@dimen/icon_size_large"
+                android:importantForAccessibility="no"
+                android:background="#ffffff"
+                android:src="@drawable/ic_home_logo"
+                />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/spacing_s"
+                android:layout_weight="1"
+                android:text="@string/app_name"
+                android:textColor="@color/color_hc_background"
+                android:textSize="@dimen/text_body"
+                android:textStyle="bold"/>
+        </LinearLayout>
+
+        <!-- B. Giới thiệu -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_m"
+            android:background="@drawable/bg_home_hero"
+            android:orientation="vertical"
+            android:padding="@dimen/spacing_l">
+
+            <TextView
+                android:id="@+id/tvGreeting"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:contentDescription="@string/home_greeting_tts"
+                android:text="@string/home_greeting_title"
+                android:textColor="@color/color_bbox_label_bg"
+                android:textSize="@dimen/text_large"
+                android:textStyle="bold"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_s"
+                android:lineSpacingMultiplier="1.15"
+                android:text="@string/home_subtitle"
+                android:textColor="@color/color_text_muted"
+                android:textSize="@dimen/text_caption"/>
+        </LinearLayout>
+
+        <!-- C. Thẻ chính -->
+        <LinearLayout
+            android:id="@+id/btnFindObject"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_m"
+            android:background="@drawable/bg_home_card_primary"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:minHeight="@dimen/button_height_primary"
+            android:orientation="horizontal"
+            android:padding="@dimen/spacing_m">
+
+            <ImageView
+                android:layout_width="@dimen/icon_size_xlarge"
+                android:layout_height="@dimen/icon_size_xlarge"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_nav_search"
+               />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/spacing_m"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/home_card_find_title"
+                    android:textColor="@color/color_on_primary"
+                    android:textSize="@dimen/text_secondary_button"
+                    android:textStyle="bold"/>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_xs"
+                    android:text="@string/home_card_find_desc"
+                    android:textColor="@color/color_on_primary"
+                    android:textSize="@dimen/text_caption"/>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Hàng 1 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_m"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:id="@+id/btnRecognize"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginEnd="@dimen/spacing_s"
+                android:layout_weight="1"
+                android:background="@drawable/bg_home_card_primary"
+                android:clickable="true"
+                android:focusable="true"
+                android:minHeight="@dimen/home_card_min_height"
+                android:orientation="vertical"
+                android:padding="@dimen/spacing_m">
+
+                <ImageView
+                    android:layout_width="@dimen/home_card_icon_size"
+                    android:layout_height="@dimen/home_card_icon_size"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_camera"
+                    />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_s"
+                    android:text="@string/home_card_recognize_title"
+                    android:textColor="@color/color_text_primary"
+                    android:textSize="@dimen/text_body"
+                    android:textStyle="bold"/>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_xs"
+                    android:text="@string/home_card_recognize_desc"
+                    android:textColor="@color/color_text_muted"
+                    android:textSize="@dimen/text_caption"/>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/btnHistory"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="@dimen/spacing_s"
+                android:layout_weight="1"
+                android:background="@drawable/bg_home_card"
+                android:clickable="true"
+                android:focusable="true"
+                android:minHeight="@dimen/home_card_min_height"
+                android:orientation="vertical"
+                android:padding="@dimen/spacing_m">
+
+                <ImageView
+                    android:layout_width="@dimen/home_card_icon_size"
+                    android:layout_height="@dimen/home_card_icon_size"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_history"
+                   />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_s"
+                    android:text="@string/home_card_history_title"
+                    android:textColor="@color/color_text_primary"
+                    android:textSize="@dimen/text_body"
+                    android:textStyle="bold"/>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_xs"
+                    android:text="@string/home_card_history_desc"
+                    android:textColor="@color/color_text_muted"
+                    android:textSize="@dimen/text_caption"/>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Hàng 2 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_m"
+            android:layout_marginBottom="@dimen/spacing_m"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:id="@+id/btnSettings"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginEnd="@dimen/spacing_s"
+                android:layout_weight="1"
+                android:background="@drawable/bg_home_card"
+                android:clickable="true"
+                android:focusable="true"
+                android:minHeight="@dimen/home_card_min_height"
+                android:orientation="vertical"
+                android:padding="@dimen/spacing_m">
+
+                <ImageView
+                    android:layout_width="@dimen/home_card_icon_size"
+                    android:layout_height="@dimen/home_card_icon_size"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_settings"
+                    />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_s"
+                    android:text="@string/home_card_settings_title"
+                    android:textColor="@color/color_text_primary"
+                    android:textSize="@dimen/text_body"
+                    android:textStyle="bold"/>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_xs"
+                    android:text="@string/home_card_settings_desc"
+                    android:textColor="@color/color_text_muted"
+                    android:textSize="@dimen/text_caption"/>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/btnHelp"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="@dimen/spacing_s"
+                android:layout_weight="1"
+                android:background="@drawable/bg_home_card"
+                android:clickable="true"
+                android:focusable="true"
+                android:minHeight="@dimen/home_card_min_height"
+                android:orientation="vertical"
+                android:padding="@dimen/spacing_m">
+
+                <ImageView
+                    android:layout_width="@dimen/home_card_icon_size"
+                    android:layout_height="@dimen/home_card_icon_size"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_home_help"
+                    />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_s"
+                    android:text="@string/home_card_help_title"
+                    android:textColor="@color/color_text_primary"
+                    android:textSize="@dimen/text_body"
+                    android:textStyle="bold"/>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_xs"
+                    android:text="@string/home_card_help_desc"
+                    android:textColor="@color/color_text_muted"
+                    android:textSize="@dimen/text_caption"/>
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

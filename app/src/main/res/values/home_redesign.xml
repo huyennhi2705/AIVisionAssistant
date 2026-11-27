@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <color name="color_text_muted">#C4C9D1</color>
+    <color name="color_nav_selected_bg">#26FFD600</color>
+
+    <dimen name="home_card_min_height">168dp</dimen>
+    <dimen name="home_card_icon_size">40dp</dimen>
+    <dimen name="home_nav_text_size">13sp</dimen>
+
+    <string name="nav_home">Trang chủ</string>
+    <string name="nav_recognition">Nhận diện</string>
+    <string name="nav_search">Tìm kiếm</string>
+    <string name="nav_history">Lịch sử</string>
+    <string name="nav_settings">Cài đặt</string>
+
+    <string name="home_greeting_title">Xin chào! Tôi có thể giúp gì cho bạn?</string>
+    <string name="home_subtitle">Trợ lý AI giúp bạn quan sát và khám phá thế giới xung quanh.</string>
+    <string name="home_card_find_title">Bắt đầu tìm đồ vật</string>
+    <string name="home_card_find_desc">Tìm điện thoại, chìa khóa và các đồ vật xung quanh.</string>
+    <string name="home_card_recognize_title">Nhận diện xung quanh</string>
+    <string name="home_card_recognize_desc">Nhận diện và mô tả các đồ vật trong môi trường.</string>
+    <string name="home_card_history_title">Lịch sử tìm kiếm</string>
+    <string name="home_card_history_desc">Xem lại những lần nhận diện trước đó.</string>
+    <string name="home_card_settings_title">Cài đặt</string>
+    <string name="home_card_settings_desc">Giọng đọc, cỡ chữ, tương phản và số SOS.</string>
+    <string name="home_card_help_title">Hướng dẫn sử dụng</string>
+    <string name="home_card_help_desc">Cách dùng từng chức năng của ứng dụng.</string>
+
+    <style name="TextAppearance.AIVision.BottomNav" parent="TextAppearance.MaterialComponents.Caption">
+        <item name="android:textSize">@dimen/home_nav_text_size</item>
+        <item name="android:textStyle">bold</item>
+        <item name="textAllCaps">false</item>
+    </style>
+
+</resources>

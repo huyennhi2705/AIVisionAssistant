@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Khi tab được chọn: vàng chói để dễ thấy -->
+    <item
+        android:color="@color/color_primary"
+        android:state_checked="true" />
+    <!-- Khi không chọn: trắng để vẫn đọc được nhãn -->
+    <item android:color="@color/color_text_primary" />
+</selector>

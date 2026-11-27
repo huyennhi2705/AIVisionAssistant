@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/color_background"
+    android:padding="@dimen/spacing_m">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/spacing_m"
+        android:background="@drawable/bg_card"
+        android:layout_marginBottom="@dimen/spacing_m">
+
+        <TextView
+            android:id="@+id/tvStatSuccess"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/color_text_primary"
+            android:textSize="@dimen/text_caption"/>
+
+        <TextView
+            android:id="@+id/tvStatAvg"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/color_text_primary"
+            android:textSize="@dimen/text_caption"/>
+
+        <TextView
+            android:id="@+id/tvStatMost"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/color_text_primary"
+            android:textSize="@dimen/text_caption"/>
+    </LinearLayout>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerHistory"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"/>
+
+    <TextView
+        android:id="@+id/tvEmpty"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:text="@string/history_empty"
+        android:textColor="@color/color_text_primary"
+        android:textSize="@dimen/text_body"
+        android:visibility="gone"/>
+
+    <Button
+        android:id="@+id/btnDeleteAll"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/button_height_secondary"
+        android:layout_marginTop="@dimen/spacing_m"
+        android:text="@string/history_delete_all"
+        android:textColor="@color/color_on_secondary"
+        android:textSize="@dimen/text_secondary_button"
+        android:background="@drawable/bg_button_secondary_orange"/>
+</LinearLayout>

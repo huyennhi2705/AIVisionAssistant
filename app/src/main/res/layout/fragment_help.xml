@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/color_background"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/spacing_m">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/help_intro"
+            android:textColor="@color/color_text_secondary"
+            android:textSize="@dimen/text_large"
+            android:layout_marginBottom="@dimen/spacing_l"/>
+
+        <TextView android:id="@+id/tvStep1Title" style="@style/HelpStepTitle"
+            android:text="@string/help_step_1_title"/>
+        <TextView android:id="@+id/tvStep1Body" style="@style/HelpStepBody"
+            android:text="@string/help_step_1_body"/>
+
+        <TextView style="@style/HelpStepTitle" android:text="@string/help_step_2_title"/>
+        <TextView style="@style/HelpStepBody" android:text="@string/help_step_2_body"/>
+
+        <TextView style="@style/HelpStepTitle" android:text="@string/help_step_3_title"/>
+        <TextView style="@style/HelpStepBody" android:text="@string/help_step_3_body"/>
+
+        <TextView style="@style/HelpStepTitle" android:text="@string/help_step_4_title"/>
+        <TextView style="@style/HelpStepBody" android:text="@string/help_step_4_body"/>
+
+        <TextView style="@style/HelpStepTitle" android:text="@string/help_step_5_title"/>
+        <TextView style="@style/HelpStepBody" android:text="@string/help_step_5_body"
+            android:layout_marginBottom="@dimen/spacing_l"/>
+
+        <TextView style="@style/HelpStepTitle" android:text="@string/help_tips_title"/>
+        <TextView style="@style/HelpStepBody" android:text="@string/help_tips_body"/>
+    </LinearLayout>
+</ScrollView>

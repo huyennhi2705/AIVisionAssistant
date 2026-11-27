@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/color_background"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/spacing_m">
+
+        <TextView style="@style/SettingsHeader"
+            android:text="@string/settings_section_tts"/>
+        <TextView style="@style/SettingsLabel"
+            android:text="@string/settings_tts_speed"/>
+        <RadioGroup android:id="@+id/rgTtsSpeed" style="@style/SettingsRadioGroup">
+            <RadioButton android:id="@+id/rbSpeedSlow" style="@style/SettingsRadio"
+                android:text="@string/settings_tts_speed_slow"/>
+            <RadioButton android:id="@+id/rbSpeedNormal" style="@style/SettingsRadio"
+                android:text="@string/settings_tts_speed_normal"/>
+            <RadioButton android:id="@+id/rbSpeedFast" style="@style/SettingsRadio"
+                android:text="@string/settings_tts_speed_fast"/>
+        </RadioGroup>
+
+        <TextView style="@style/SettingsHeader"
+            android:text="@string/settings_section_feedback"/>
+        <TextView style="@style/SettingsLabel"
+            android:text="@string/settings_feedback_mode"/>
+        <RadioGroup android:id="@+id/rgFeedback" style="@style/SettingsRadioGroup">
+            <RadioButton android:id="@+id/rbFeedbackAll" style="@style/SettingsRadio"
+                android:text="@string/settings_feedback_all"/>
+            <RadioButton android:id="@+id/rbFeedbackHaptic" style="@style/SettingsRadio"
+                android:text="@string/settings_feedback_audio_haptic"/>
+            <RadioButton android:id="@+id/rbFeedbackVoice" style="@style/SettingsRadio"
+                android:text="@string/settings_feedback_voice_only"/>
+        </RadioGroup>
+
+        <TextView style="@style/SettingsHeader"
+            android:text="@string/settings_section_camera"/>
+        <Switch android:id="@+id/swAutoTorch" style="@style/SettingsSwitch"
+            android:text="@string/settings_auto_torch"/>
+        <TextView style="@style/SettingsLabel"
+            android:text="@string/settings_confidence_threshold"/>
+        <RadioGroup android:id="@+id/rgConfidence" style="@style/SettingsRadioGroup">
+            <RadioButton android:id="@+id/rbConf40" style="@style/SettingsRadio"
+                android:text="0.40"/>
+            <RadioButton android:id="@+id/rbConf50" style="@style/SettingsRadio"
+                android:text="0.50"/>
+            <RadioButton android:id="@+id/rbConf60" style="@style/SettingsRadio"
+                android:text="0.60"/>
+        </RadioGroup>
+
+        <TextView style="@style/SettingsLabel"
+            android:text="@string/settings_ai_mode"/>
+        <RadioGroup android:id="@+id/rgAiMode" style="@style/SettingsRadioGroup">
+            <RadioButton android:id="@+id/rbAiOffline" style="@style/SettingsRadio"
+                android:text="@string/settings_ai_offline"/>
+            <RadioButton android:id="@+id/rbAiHybrid" style="@style/SettingsRadio"
+                android:text="@string/settings_ai_hybrid"/>
+            <RadioButton android:id="@+id/rbAiCloud" style="@style/SettingsRadio"
+                android:text="@string/settings_ai_cloud_preferred"/>
+        </RadioGroup>
+
+        <TextView style="@style/SettingsHeader"
+            android:text="@string/settings_section_sos"/>
+        <TextView style="@style/SettingsLabel"
+            android:text="@string/settings_sos_phone"/>
+        <EditText android:id="@+id/etSosPhone" style="@style/SettingsEditText"
+            android:hint="@string/settings_sos_phone_hint"
+            android:inputType="phone"/>
+
+        <TextView style="@style/SettingsHeader"
+            android:text="@string/settings_section_display"/>
+        <TextView style="@style/SettingsLabel"
+            android:text="@string/settings_contrast_mode"/>
+        <RadioGroup android:id="@+id/rgContrast" style="@style/SettingsRadioGroup">
+            <RadioButton android:id="@+id/rbContrastHigh" style="@style/SettingsRadio"
+                android:text="@string/settings_contrast_high"/>
+            <RadioButton android:id="@+id/rbContrastExtreme" style="@style/SettingsRadio"
+                android:text="@string/settings_contrast_extreme"/>
+        </RadioGroup>
+
+        <TextView style="@style/SettingsLabel"
+            android:text="@string/settings_font_size"/>
+        <RadioGroup android:id="@+id/rgFontSize" style="@style/SettingsRadioGroup">
+            <RadioButton android:id="@+id/rbFontLarge" style="@style/SettingsRadio"
+                android:text="@string/settings_font_large"/>
+            <RadioButton android:id="@+id/rbFontXLarge" style="@style/SettingsRadio"
+                android:text="@string/settings_font_xlarge"/>
+            <RadioButton android:id="@+id/rbFontXXLarge" style="@style/SettingsRadio"
+                android:text="@string/settings_font_xxlarge"/>
+        </RadioGroup>
+
+        <Button
+            android:id="@+id/btnSaveSettings"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/button_height_primary"
+            android:layout_marginTop="@dimen/spacing_l"
+            android:layout_marginBottom="@dimen/spacing_l"
+            android:text="@string/settings_save"
+            android:textColor="@color/color_on_primary"
+            android:textSize="@dimen/text_primary_button"
+            android:textStyle="bold"
+            android:background="@drawable/bg_button_primary"/>
+    </LinearLayout>
+</ScrollView>

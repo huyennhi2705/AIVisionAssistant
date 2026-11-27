@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/color_background"
+    android:gravity="center"
+    android:padding="@dimen/spacing_l">
+
+    <TextView
+        android:id="@+id/tvPermissionTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/permission_title"
+        android:textColor="@color/color_text_secondary"
+        android:textSize="@dimen/text_huge"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:layout_marginBottom="@dimen/spacing_l"/>
+
+    <TextView
+        android:id="@+id/tvPermissionDescription"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/permission_description"
+        android:textColor="@color/color_text_primary"
+        android:textSize="@dimen/text_body"
+        android:gravity="center"
+        android:lineSpacingMultiplier="1.4"
+        android:layout_marginBottom="@dimen/spacing_xl"/>
+
+    <Button
+        android:id="@+id/btnGrantPermission"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/button_height_primary"
+        android:text="@string/permission_grant_button"
+        android:textColor="@color/color_on_primary"
+        android:textSize="@dimen/text_primary_button"
+        android:textStyle="bold"
+        android:background="@drawable/bg_button_primary"
+        android:contentDescription="@string/permission_grant_button"
+        android:layout_marginBottom="@dimen/spacing_m"/>
+
+    <Button
+        android:id="@+id/btnOpenSettings"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/button_height_secondary"
+        android:text="@string/permission_open_settings"
+        android:textColor="@color/color_on_secondary"
+        android:textSize="@dimen/text_secondary_button"
+        android:background="@drawable/bg_button_secondary_blue"
+        android:contentDescription="@string/permission_open_settings"
+        android:visibility="gone"/>
+</LinearLayout>

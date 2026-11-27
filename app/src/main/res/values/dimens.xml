@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- ==================== KHOẢNG CÁCH ==================== -->
+    <dimen name="spacing_xs">4dp</dimen>
+    <dimen name="spacing_s">8dp</dimen>
+    <dimen name="spacing_m">16dp</dimen>
+    <dimen name="spacing_l">24dp</dimen>
+    <dimen name="spacing_xl">32dp</dimen>
+    <dimen name="spacing_xxl">48dp</dimen>
+
+    <!-- ==================== VÙNG CHẠM / NÚT ==================== -->
+    <dimen name="touch_target_min">64dp</dimen>
+    <dimen name="button_height_primary">96dp</dimen>
+    <dimen name="button_height_secondary">72dp</dimen>
+    <dimen name="button_margin_between">16dp</dimen>
+
+    <!-- ==================== CỠ CHỮ ==================== -->
+    <dimen name="text_huge">36sp</dimen>
+    <dimen name="text_xlarge">32sp</dimen>
+    <dimen name="text_large">28sp</dimen>
+    <dimen name="text_primary_button">30sp</dimen>
+    <dimen name="text_secondary_button">24sp</dimen>
+    <dimen name="text_body">22sp</dimen>
+    <dimen name="text_caption">18sp</dimen>
+    <dimen name="text_small">16sp</dimen>
+
+    <!-- ==================== VIỀN / GÓC ==================== -->
+    <dimen name="border_width">2dp</dimen>
+    <dimen name="border_width_thick">4dp</dimen>
+    <dimen name="corner_radius">16dp</dimen>
+    <dimen name="corner_radius_small">8dp</dimen>
+
+    <!-- ==================== ICON ==================== -->
+    <dimen name="icon_size">32dp</dimen>
+    <dimen name="icon_size_large">48dp</dimen>
+    <dimen name="icon_size_xlarge">64dp</dimen>
+
+    <!-- ==================== OVERLAY ==================== -->
+    <dimen name="bbox_stroke">4dp</dimen>
+    <dimen name="bbox_corner_radius">8dp</dimen>
+    <dimen name="bbox_label_text">20sp</dimen>
+    <dimen name="bbox_label_padding">6dp</dimen>
+
+    <!-- ==================== BOTTOM NAV ==================== -->
+    <dimen name="bottom_nav_height">80dp</dimen>
+    <dimen name="bottom_nav_icon_size">28dp</dimen>
+    <dimen name="bottom_nav_text_size">16sp</dimen>
+
+    <!-- ==================== TOOLBAR ==================== -->
+    <dimen name="toolbar_height">64dp</dimen>
+    <dimen name="toolbar_text_size">24sp</dimen>
+
+    <!-- ==================== ELEVATION ==================== -->
+    <dimen name="elevation_low">2dp</dimen>
+    <dimen name="elevation_medium">4dp</dimen>
+    <dimen name="elevation_high">8dp</dimen>
+
+</resources>
