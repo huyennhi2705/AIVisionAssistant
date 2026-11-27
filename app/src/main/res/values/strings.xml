@@ -198,5 +198,22 @@
     <string name="gemini_system_prompt">Bạn là trợ lý AI hỗ trợ người khiếm thị và người có thị lực kém. Hãy phân tích hình ảnh và trả lời bằng tiếng Việt. Sử dụng câu ngắn, dễ hiểu, tối đa 2 câu. Ưu tiên mô tả vật thể, vị trí tương đối trái phải giữa và các vật thể làm mốc. Không được khẳng định những chi tiết không thể xác định chắc chắn từ hình ảnh. Nếu không nhìn rõ, hãy nói rõ rằng bạn chưa thể xác định.</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="nav_home">Trang chủ</string>
+    <string name="nav_recognition">Nhận diện</string>
+    <string name="nav_search">Tìm kiếm</string>
+    <string name="nav_history">Lịch sử</string>
+    <string name="nav_settings">Cài đặt</string>
 
+    <string name="home_greeting_title">Xin chào! Tôi có thể giúp gì cho bạn?</string>
+    <string name="home_subtitle">Trợ lý AI giúp bạn quan sát và khám phá thế giới xung quanh.</string>
+    <string name="home_card_find_title">Bắt đầu tìm đồ vật</string>
+    <string name="home_card_find_desc">Tìm điện thoại, chìa khóa và các đồ vật xung quanh.</string>
+    <string name="home_card_recognize_title">Nhận diện xung quanh</string>
+    <string name="home_card_recognize_desc">Nhận diện và mô tả các đồ vật trong môi trường.</string>
+    <string name="home_card_history_title">Lịch sử tìm kiếm</string>
+    <string name="home_card_history_desc">Xem lại những lần nhận diện trước đó.</string>
+    <string name="home_card_settings_title">Cài đặt</string>
+    <string name="home_card_settings_desc">Giọng đọc, cỡ chữ, tương phản và số SOS.</string>
+    <string name="home_card_help_title">Hướng dẫn sử dụng</string>
+    <string name="home_card_help_desc">Cách dùng từng chức năng của ứng dụng.</string>
 </resources>

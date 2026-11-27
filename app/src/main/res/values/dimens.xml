@@ -55,5 +55,7 @@
     <dimen name="elevation_low">2dp</dimen>
     <dimen name="elevation_medium">4dp</dimen>
     <dimen name="elevation_high">8dp</dimen>
-
+    <dimen name="home_card_min_height">168dp</dimen>
+    <dimen name="home_card_icon_size">40dp</dimen>
+    <dimen name="home_nav_text_size">13sp</dimen>
 </resources>
