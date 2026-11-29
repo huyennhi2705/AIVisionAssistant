@@ -51,13 +51,14 @@ public class HistoryFragment extends Fragment {
 
         repo = HistoryRepository.getInstance(requireContext());
         tts = TTSManager.getInstance(requireContext());
-        NavigationManager nav = new NavigationManager(this);
-
+        // Lấy NavController từ Fragment hiện tại
+        androidx.navigation.NavController navController = androidx.navigation.Navigation.findNavController(v);
+        NavigationManager nav = new NavigationManager(navController);
         adapter = new HistoryAdapter(new HistoryAdapter.Listener() {
             @Override
             public void onItemClick(ScanHistory h) {
                 tts.speak(h.toSpokenText(), true);
-                nav.goObjectDetail(h.getId());
+                nav .goObjectDetail(h.getId());
             }
             @Override
             public void onDeleteClick(ScanHistory h) {

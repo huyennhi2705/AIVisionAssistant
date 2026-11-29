@@ -27,7 +27,7 @@ public class HomeFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View v, @Nullable Bundle s) {
         super.onViewCreated(v, s);
-        nav = new NavigationManager(this);
+        nav = new NavigationManager(androidx.navigation.Navigation.findNavController(v));
         tts = TTSManager.getInstance(requireContext());
 
         tts.speak(getString(R.string.home_greeting_tts), true);
@@ -40,7 +40,8 @@ public class HomeFragment extends Fragment {
             tts.speak(getString(R.string.home_button_recognize), true);
             Bundle b = new Bundle();
             b.putBoolean("recognizeOnly", true);
-            nav.getNavController().navigate(R.id.cameraFragment, b);
+            // Trong HomeFragment.java
+            nav = new NavigationManager(androidx.navigation.Navigation.findNavController(v));
         });
         v.findViewById(R.id.btnHistory).setOnClickListener(x -> {
             tts.speak(getString(R.string.home_button_history), true);

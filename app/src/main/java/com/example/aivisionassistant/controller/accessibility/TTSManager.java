@@ -3,71 +3,62 @@ package com.example.aivisionassistant.controller.accessibility;
 import android.content.Context;
 import android.speech.tts.TextToSpeech;
 import android.util.Log;
-
 import java.util.Locale;
 
 public class TTSManager {
-
-    private static final String TAG = "TTSManager";
     private static TTSManager instance;
-
     private TextToSpeech tts;
-    private boolean ready = false;
-    private float speed = 1.0f;
-    private float pitch = 1.0f;
+    private boolean isReady = false;
+    private String pendingText = null;
+    private float currentSpeed = 1.0f;
 
-    public static synchronized TTSManager getInstance(Context c) {
-        if (instance == null) instance = new TTSManager(c.getApplicationContext());
+    public static TTSManager getInstance(Context context) {
+        if (instance == null) {
+            instance = new TTSManager(context.getApplicationContext());
+        }
         return instance;
     }
 
-    private TTSManager(Context c) {
-        tts = new TextToSpeech(c, status -> {
+    private TTSManager(Context context) {
+        tts = new TextToSpeech(context, status -> {
             if (status == TextToSpeech.SUCCESS) {
-                int r = tts.setLanguage(new Locale("vi", "VN"));
-                if (r == TextToSpeech.LANG_MISSING_DATA || r == TextToSpeech.LANG_NOT_SUPPORTED) {
+                int result = tts.setLanguage(new Locale("vi", "VN"));
+                if (result == TextToSpeech.LANG_MISSING_DATA || result == TextToSpeech.LANG_NOT_SUPPORTED) {
                     tts.setLanguage(Locale.US);
-                    Log.w(TAG, "vi-VN not available, fallback US");
                 }
-                tts.setSpeechRate(speed);
-                tts.setPitch(pitch);
-                ready = true;
+                tts.setSpeechRate(currentSpeed);
+                isReady = true;
+                Log.d("TTSManager", "TTS đã sẵn sàng");
+                if (pendingText != null) {
+                    speak(pendingText, true);
+                    pendingText = null;
+                }
             } else {
-                Log.e(TAG, "TTS init failed");
+                Log.e("TTSManager", "TTS Init Failed");
             }
         });
     }
 
-    public boolean isReady() { return ready; }
-
-    public void setSpeed(float s) {
-        speed = Math.max(0.5f, Math.min(2.0f, s));
-        if (tts != null) tts.setSpeechRate(speed);
-    }
-
-    public void setPitch(float p) {
-        pitch = Math.max(0.5f, Math.min(2.0f, p));
-        if (tts != null) tts.setPitch(pitch);
-    }
-
-    /** Đọc với QUEUE_FLUSH (mặc định) hoặc QUEUE_ADD. */
     public void speak(String text, boolean flush) {
-        if (!ready || text == null || text.isEmpty()) return;
-        tts.speak(text, flush ? TextToSpeech.QUEUE_FLUSH : TextToSpeech.QUEUE_ADD,
-                null, "tts_" + System.currentTimeMillis());
+        if (text == null || text.isEmpty()) return;
+        if (!isReady) {
+            Log.d("TTSManager", "Chưa sẵn sàng, lưu tạm: " + text);
+            pendingText = text;
+            return;
+        }
+        Log.d("TTSManager", "Đang đọc: " + text);
+        int queueMode = flush ? TextToSpeech.QUEUE_FLUSH : TextToSpeech.QUEUE_ADD;
+        tts.speak(text, queueMode, null, "tts_id");
     }
 
     public void stop() {
         if (tts != null) tts.stop();
     }
 
-    public void shutdown() {
-        if (tts != null) {
-            tts.stop();
-            tts.shutdown();
-            tts = null;
+    public void setSpeed(float speed) {
+        this.currentSpeed = speed;
+        if (tts != null && isReady) {
+            tts.setSpeechRate(speed);
         }
-        ready = false;
-        instance = null;
     }
 }

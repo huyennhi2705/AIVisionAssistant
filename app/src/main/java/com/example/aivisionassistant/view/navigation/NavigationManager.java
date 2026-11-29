@@ -1,52 +1,54 @@
 package com.example.aivisionassistant.view.navigation;
 
-import androidx.annotation.IdRes;
-import androidx.fragment.app.Fragment;
+import android.os.Bundle;
 import androidx.navigation.NavController;
-import androidx.navigation.fragment.NavHostFragment;
-
 import com.example.aivisionassistant.R;
 
-/**
- * Lớp tiện ích điều hướng — gom toàn bộ lời gọi navigate về một chỗ.
- */
 public class NavigationManager {
 
     private final NavController navController;
-
-    public NavigationManager(Fragment hostFragment) {
-        this.navController = NavHostFragment.findNavController(hostFragment);
-    }
 
     public NavigationManager(NavController navController) {
         this.navController = navController;
     }
 
-    public void goHome()            { navigate(R.id.homeFragment); }
-    public void goCamera()          { navigate(R.id.cameraFragment); }
-    public void goHistory()         { navigate(R.id.historyFragment); }
-    public void goSettings()        { navigate(R.id.settingsFragment); }
-    public void goHelp()            { navigate(R.id.helpFragment); }
-    public void goObjectDetail()    { navigate(R.id.objectDetailFragment); }
-    public void goObjectDetail(long historyId) {
-        android.os.Bundle b = new android.os.Bundle();
-        b.putLong("historyId", historyId);
-        navController.navigate(R.id.objectDetailFragment, b);
+    // Hàm lấy NavController (dùng cho HomeFragment)
+    public NavController getNavController() {
+        return navController;
     }
 
-    public void popBack() {
-        if (navController.getPreviousBackStackEntry() != null) {
-            navController.popBackStack();
+    // Điều hướng về Trang chủ
+    public void goHome() {
+        if (navController.getCurrentDestination() != null &&
+                navController.getCurrentDestination().getId() != R.id.homeFragment) {
+            navController.navigate(R.id.homeFragment);
         }
     }
 
-    public boolean popIfNotStart() {
-        return navController.popBackStack();
+    // Điều hướng sang Camera
+    public void goCamera() {
+        navController.navigate(R.id.cameraFragment);
     }
 
-    private void navigate(@IdRes int destinationId) {
-        navController.navigate(destinationId);
+    // Điều hướng sang Lịch sử
+    public void goHistory() {
+        navController.navigate(R.id.historyFragment);
     }
 
-    public NavController getNavController() { return navController; }
+    // Điều hướng sang Cài đặt
+    public void goSettings() {
+        navController.navigate(R.id.settingsFragment);
+    }
+
+    // Điều hướng sang Trợ giúp
+    public void goHelp() {
+        navController.navigate(R.id.helpFragment);
+    }
+
+    // ĐÂY LÀ HÀM ĐANG BỊ THIẾU GÂY LỖI TRONG HISTORYFRAGMENT
+    public void goObjectDetail(long objectId) {
+        Bundle args = new Bundle();
+        args.putLong("objectId", objectId);
+        navController.navigate(R.id.objectDetailFragment, args);
+    }
 }

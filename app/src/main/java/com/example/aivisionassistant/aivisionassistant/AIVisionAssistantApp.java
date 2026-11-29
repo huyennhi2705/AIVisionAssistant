@@ -3,23 +3,32 @@ package com.example.aivisionassistant;
 import android.app.Application;
 import android.util.Log;
 
-import com.example.aivisionassistant.controller.accessibility.TTSManager;
-import com.example.aivisionassistant.model.repository.SettingsRepository;
+import com.example.aivisionassistant.logic.VoiceGuide;
 
 public class AIVisionAssistantApp extends Application {
 
     private static final String TAG = "AIVisionAssistantApp";
-    private static AIVisionAssistantApp instance;
-
-    public static AIVisionAssistantApp getInstance() { return instance; }
+    private static volatile VoiceGuide voiceGuide;
 
     @Override
     public void onCreate() {
         super.onCreate();
-        instance = this;
         Log.i(TAG, "Application onCreate");
-        // Khởi tạo sớm singleton — đảm bảo TTS sẵn sàng cho mọi Activity/Fragment
-        SettingsRepository.getInstance(this);
-        TTSManager.getInstance(this);
+        // Khởi tạo DUY NHẤT 1 VoiceGuide cho toàn bộ vòng đời app
+        voiceGuide = new VoiceGuide(this, () -> Log.i(TAG, "TTS engine ready"));
+    }
+
+    /** Toàn app dùng chung — KHÔNG tự new VoiceGuide ở Activity/Fragment. */
+    public static VoiceGuide voice() {
+        return voiceGuide;
+    }
+
+    @Override
+    public void onTerminate() {
+        super.onTerminate();
+        if (voiceGuide != null) {
+            voiceGuide.release();
+            voiceGuide = null;
+        }
     }
 }

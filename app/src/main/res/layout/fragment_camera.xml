@@ -1,95 +1,85 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/color_black">
+    android:orientation="vertical"
+    android:background="#000000">
 
-    <androidx.camera.view.PreviewView
-        android:id="@+id/previewView"
-        android:layout_width="0dp"
+    <FrameLayout
+        android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:contentDescription="@string/cd_camera_preview"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintBottom_toTopOf="@id/bottomControls"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"/>
+        android:layout_weight="70">
 
-    <com.example.aivisionassistant.view.customview.OverlayView
-        android:id="@+id/overlayView"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:contentDescription="@string/cd_overlay"
-        app:layout_constraintTop_toTopOf="@id/previewView"
-        app:layout_constraintBottom_toBottomOf="@id/previewView"
-        app:layout_constraintStart_toStartOf="@id/previewView"
-        app:layout_constraintEnd_toEndOf="@id/previewView"/>
+        <androidx.camera.view.PreviewView
+            android:id="@+id/previewView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
 
-    <com.example.aivisionassistant.view.customview.RadarView
-        android:id="@+id/radarView"
-        android:layout_width="96dp"
-        android:layout_height="96dp"
-        android:layout_margin="@dimen/spacing_m"
-        android:contentDescription="@string/cd_radar"
-        app:layout_constraintTop_toTopOf="@id/previewView"
-        app:layout_constraintEnd_toEndOf="parent"/>
+        <com.example.aivisionassistant.view.overlay.OverlayView
+            android:id="@+id/overlayView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <TextView
+            android:id="@+id/tvSearchStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|start"
+            android:layout_margin="12dp"
+            android:padding="8dp"
+            android:background="#CC000000"
+            android:textColor="#FFFFFF"
+            android:textSize="22sp"
+            android:text="Sẵn sàng" />
+    </FrameLayout>
 
     <LinearLayout
-        android:id="@+id/bottomControls"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="30"
         android:orientation="vertical"
-        android:background="?attr/appPage"
-        android:padding="@dimen/spacing_m"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
+        android:padding="8dp">
 
-        <!-- Trạng thái / mô tả AI: nằm ngoài khung hình, cuộn được khi dài -->
-        <ScrollView
+        <Button
+            android:id="@+id/btnVoiceSearch"
             android:layout_width="match_parent"
-            android:layout_height="96dp"
-            android:layout_marginBottom="@dimen/spacing_s"
-            android:background="@drawable/bg_overlay_status">
-
-            <TextView
-                android:id="@+id/tvStatus"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:padding="@dimen/spacing_m"
-                android:accessibilityLiveRegion="polite"
-                android:text="@string/camera_status_idle"
-                android:textColor="@color/color_black"
-                android:textSize="@dimen/text_body"
-                android:textStyle="bold"/>
-        </ScrollView>
-
-        <android.widget.Button android:id="@+id/btnVoice" style="@style/AppButtonPrimary"
-            android:text="@string/camera_button_voice"/>
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:text="ĐỌC ĐỂ TÌM KIẾM"
+            android:textColor="#FFFFFF"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:backgroundTint="#509EFB"
+            android:layout_marginBottom="8dp"/>
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/spacing_s"
-            android:baselineAligned="false"
+            android:layout_height="0dp"
+            android:layout_weight="1"
             android:orientation="horizontal">
 
-            <android.widget.Button android:id="@+id/btnToggle" style="@style/AppButtonOutline"
+            <Button
+                android:id="@+id/btnStop"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1"
-                android:layout_marginEnd="@dimen/spacing_s"
-                android:textSize="@dimen/text_body"
-                android:text="@string/camera_button_stop"/>
+                android:text="DỪNG"
+                android:textColor="#FFFFFF"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:backgroundTint="#C62828"
+                android:layout_marginEnd="6dp"/>
 
-            <android.widget.Button android:id="@+id/btnBack" style="@style/AppButtonOutline"
+            <Button
+                android:id="@+id/btnCancel"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1"
-                android:textSize="@dimen/text_body"
-                android:text="@string/camera_button_back"
-                android:contentDescription="@string/cd_back_button"/>
+                android:text="HỦY"
+                android:textColor="#FFFFFF"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:backgroundTint="#EF6C00"/>
         </LinearLayout>
     </LinearLayout>
-</androidx.constraintlayout.widget.ConstraintLayout>
+</LinearLayout>
