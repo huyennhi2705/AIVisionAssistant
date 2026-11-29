@@ -46,7 +46,10 @@ public class HistoryAdapter extends RecyclerView.Adapter<HistoryAdapter.VH> {
         ScanHistory s = data.get(position);
         h.tvName.setText(s.getObjectName());
         h.tvTime.setText(DateTimeUtils.formatTimestamp(s.getTimestamp()));
-        h.tvStatus.setText(s.getStatus());
+        android.content.Context ctx = h.itemView.getContext();
+        h.tvStatus.setText("SUCCESS".equals(s.getStatus())
+                ? ctx.getString(R.string.history_status_success)
+                : ctx.getString(R.string.history_status_failed));
         h.tvContext.setText(s.getContextNote() == null ? "" : s.getContextNote());
 
         h.itemView.setOnClickListener(v -> listener.onItemClick(s));

@@ -25,9 +25,20 @@ public class NavigationManager {
         }
     }
 
-    // Điều hướng sang Camera
+    // Điều hướng sang Camera ở chế độ TÌM KIẾM (nói tên đồ vật để tìm)
     public void goCamera() {
-        navController.navigate(R.id.cameraFragment);
+        goCamera(false);
+    }
+
+    /**
+     * recognizeOnly = true : chế độ NHẬN DIỆN (tab Camera) - chỉ đọc những gì đang thấy.
+     * recognizeOnly = false: chế độ TÌM KIẾM (tab Tìm kiếm) - tìm đồ vật bằng giọng nói.
+     * Tên tham số phải khớp "recognizeOnly" mà MainActivity dùng để tô sáng tab dưới.
+     */
+    public void goCamera(boolean recognizeOnly) {
+        Bundle args = new Bundle();
+        args.putBoolean("recognizeOnly", recognizeOnly);
+        navController.navigate(R.id.cameraFragment, args);
     }
 
     // Điều hướng sang Lịch sử

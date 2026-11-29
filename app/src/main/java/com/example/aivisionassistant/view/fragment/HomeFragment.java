@@ -38,10 +38,7 @@ public class HomeFragment extends Fragment {
         });
         v.findViewById(R.id.btnRecognize).setOnClickListener(x -> {
             tts.speak(getString(R.string.home_button_recognize), true);
-            Bundle b = new Bundle();
-            b.putBoolean("recognizeOnly", true);
-            // Trong HomeFragment.java
-            nav = new NavigationManager(androidx.navigation.Navigation.findNavController(v));
+            nav.goCamera(true);   // chế độ nhận diện
         });
         v.findViewById(R.id.btnHistory).setOnClickListener(x -> {
             tts.speak(getString(R.string.home_button_history), true);

@@ -62,7 +62,7 @@ dining table
 toilet
 tv
 laptop
-mouse computer
+mouse
 remote
 keyboard
 cell phone
