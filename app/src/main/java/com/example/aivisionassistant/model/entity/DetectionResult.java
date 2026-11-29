@@ -3,7 +3,7 @@ package com.example.aivisionassistant.model.entity;
 public class DetectionResult {
     public static final int SOURCE_YOLO = 1;
     public static final int SOURCE_GEMINI = 2;
-
+    private int frameW, frameH;
     private String label;
     private float confidence;
     private float left, top, right, bottom; // toạ độ view
@@ -22,7 +22,9 @@ public class DetectionResult {
         this.areaRatio = w * h;
         this.source = SOURCE_YOLO;
     }
-
+    public void setFrame(int w, int h) { frameW = w; frameH = h; }
+    public float getCenterXRatio() { return frameW > 0 ? centerX / frameW : 0.5f; }
+    public float getAreaFraction() { return (frameW > 0 && frameH > 0) ? areaRatio / (frameW * (float) frameH) : 0f; }
     public String getLabel() { return label; }
     public void setLabel(String label) { this.label = label; }
     public float getConfidence() { return confidence; }

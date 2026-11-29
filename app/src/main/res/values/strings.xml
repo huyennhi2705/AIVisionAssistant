@@ -59,15 +59,21 @@
     <string name="voice_error_server">Lỗi máy chủ nhận dạng. Vui lòng thử lại.</string>
 
     <!-- ============================================================
-         GUIDANCE
-         ============================================================ -->
-    <string name="guidance_left">Lệch trái</string>
-    <string name="guidance_right">Lệch phải</string>
-    <string name="guidance_ahead">Thẳng phía trước</string>
-    <string name="guidance_far">Vật thể ở xa</string>
-    <string name="guidance_approaching">Đang lại gần</string>
-    <string name="guidance_near">Vật thể ở gần tầm tay</string>
-    <string name="guidance_reached">Chạm tới rồi!</string>
+      GUIDANCE - Câu hướng dẫn rõ ràng, có hành động cho người khiếm thị
+      ============================================================ -->
+    <string name="guidance_left">đang lệch về bên trái. Hãy xoay điện thoại sang trái một chút</string>
+    <string name="guidance_right">đang lệch về bên phải. Hãy xoay điện thoại sang phải một chút</string>
+    <string name="guidance_ahead">đang ở thẳng phía trước bạn</string>
+    <string name="guidance_up">đang ở phía trên khung hình. Hãy nâng điện thoại lên một chút</string>
+    <string name="guidance_down">đang ở phía dưới khung hình. Hãy hạ điện thoại xuống một chút</string>
+    <string name="guidance_far">còn khá xa (ước lượng). Hãy tiến gần hơn và giữ điện thoại ổn định</string>
+    <string name="guidance_approaching">đang đến gần hơn so với lúc trước. Tiếp tục tiến về phía trước</string>
+    <string name="guidance_near">đã ở gần tầm tay. Hãy với tay ra từ từ để lấy</string>
+    <string name="guidance_reached">Bạn đã gần chạm tới rồi. Hãy với tay ra lấy vật thể</string>
+    <string name="guidance_searching">Đang tìm %1$s. Hãy di chuyển điện thoại chậm rãi để quét xung quanh</string>
+    <string name="guidance_not_found">Chưa thấy %1$s trong khung hình. Hãy xoay điện thoại chậm theo vòng tròn để tìm lại</string>
+    <string name="guidance_found">Đã tìm thấy %1$s</string>
+    <string name="guidance_estimate_note">Khoảng cách chỉ là ước lượng dựa trên kích thước ảnh, có thể chưa chính xác tuyệt đối</string>
     <string name="guidance_hand_left">Dịch tay sang trái</string>
     <string name="guidance_hand_right">Dịch tay sang phải</string>
     <string name="guidance_hand_up">Nâng tay lên</string>
@@ -185,22 +191,17 @@
     <string name="cd_radar">Chỉ báo khoảng cách bằng hình ảnh</string>
     <string name="cd_history_item">Bản ghi lịch sử</string>
     <string name="cd_back_button">Quay lại màn hình trước</string>
-
-    <!-- ============================================================
-         GEMINI
-         ============================================================ -->
-    <string name="gemini_prompt_describe">Hãy mô tả ngắn gọn những gì bạn thấy trong ảnh, tập trung vào các vật thể và vị trí tương đối trái phải giữa.</string>
-    <string name="gemini_prompt_read_text">Hãy đọc nội dung văn bản có trong ảnh.</string>
-    <string name="gemini_prompt_identify">Hãy cho biết vật thể chính trong ảnh là gì.</string>
     <string name="gemini_no_internet">Không có kết nối Internet. Không thể dùng tính năng AI trực tuyến.</string>
     <string name="gemini_no_api_key">Chưa cấu hình Gemini API Key. Tính năng AI trực tuyến tạm thời bị vô hiệu hoá.</string>
     <string name="gemini_error_generic">Không thể lấy phản hồi từ AI trực tuyến. Vui lòng thử lại.</string>
-    <string name="gemini_system_prompt">Bạn là trợ lý AI hỗ trợ người khiếm thị và người có thị lực kém. Hãy phân tích hình ảnh và trả lời bằng tiếng Việt. Sử dụng câu ngắn, dễ hiểu, tối đa 2 câu. Ưu tiên mô tả vật thể, vị trí tương đối trái phải giữa và các vật thể làm mốc. Không được khẳng định những chi tiết không thể xác định chắc chắn từ hình ảnh. Nếu không nhìn rõ, hãy nói rõ rằng bạn chưa thể xác định.</string>
-    <string name="nav_home">Trang chủ</string>
-    <string name="nav_recognition">Nhận diện</string>
-    <string name="nav_search">Tìm kiếm</string>
-    <string name="nav_history">Lịch sử</string>
-    <string name="nav_settings">Cài đặt</string>
+    <!-- ============================================================
+         GEMINI
+         ============================================================ -->
+    <string name="gemini_prompt_describe">Hãy mô tả môi trường xung quanh trong ảnh một cách rõ ràng, ngắn gọn, dễ hiểu bằng tiếng Việt. Liệt kê các vật thể chính bạn thấy. Với mỗi vật thể quan trọng: nêu tên, màu sắc hoặc đặc điểm nổi bật, vị trí tương đối (bên trái, bên phải, chính giữa, phía trên, phía dưới), kích thước tương đối (nhỏ/vừa/lớn so với khung hình), và nếu có thể thì trạng thái (nằm, đứng, đặt trên bàn...). Mô tả mối quan hệ không gian giữa các vật thể gần nhau. Nếu có thể ước lượng khoảng cách gần/trung bình/xa thì nói rõ đây chỉ là ước lượng. Ưu tiên thông tin hữu ích nhất trước. Tối đa 4-5 câu ngắn.</string>
+    <string name="gemini_prompt_read_text">Hãy đọc nội dung văn bản có trong ảnh. Chỉ đọc những chữ rõ ràng. Nếu không đọc được thì nói rõ.</string>
+    <string name="gemini_prompt_identify">Hãy cho biết vật thể chính trong ảnh là gì, kèm màu sắc, vị trí tương đối và đặc điểm nổi bật. Trả lời ngắn gọn bằng tiếng Việt.</string>
+
+    <string name="gemini_system_prompt">Bạn là trợ lý AI hỗ trợ người khiếm thị và người có thị lực kém. Phân tích hình ảnh và trả lời hoàn toàn bằng tiếng Việt. Dùng câu ngắn, rõ ràng, dễ nghe. Ưu tiên thông tin quan trọng trước: tên vật thể, vị trí tương đối (trái/phải/giữa/trên/dưới), đặc điểm nổi bật (màu, hình dạng), mối quan hệ không gian. Khoảng cách chỉ nói khi chắc chắn và phải ghi chú đây là ước lượng. Không suy đoán chi tiết không nhìn thấy. Nếu ảnh mờ hoặc thiếu thông tin thì nói thẳng. Không dùng từ chuyên môn khó hiểu.</string>
 
     <string name="home_greeting_title">Xin chào! Tôi có thể giúp gì cho bạn?</string>
     <string name="home_subtitle">Trợ lý AI giúp bạn quan sát và khám phá thế giới xung quanh.</string>
@@ -214,4 +215,10 @@
     <string name="home_card_settings_desc">Giọng đọc, cỡ chữ, tương phản và số SOS.</string>
     <string name="home_card_help_title">Hướng dẫn sử dụng</string>
     <string name="home_card_help_desc">Cách dùng từng chức năng của ứng dụng.</string>
+    <!-- Bottom Navigation -->
+    <string name="nav_home">Trang chủ</string>
+    <string name="nav_recognition">Nhận diện</string>
+    <string name="nav_search">Tìm kiếm</string>
+    <string name="nav_history">Lịch sử</string>
+    <string name="nav_settings">Cài đặt</string>
 </resources>

@@ -15,14 +15,11 @@ import java.nio.ByteOrder;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * YOLO11n detector với TFLite.
- * Tự động đọc shape output thực tế của model để chọn decoder phù hợp.
- */
 public class YoloDetector {
 
     private static final String TAG = "YoloDetector";
-
+    private int inputSize = ModelConfig.INPUT_SIZE;
+    private boolean inputNchw = false;
     private Interpreter interpreter;
     private List<String> labels = new ArrayList<>();
     private float confidenceThreshold = ModelConfig.CONFIDENCE_THRESHOLD;
@@ -35,7 +32,12 @@ public class YoloDetector {
         try {
             interpreter = new Interpreter(loadModelFile(c));
             labels = loadLabels(c);
-            outputShape = interpreter.getOutputTensor(0).shape();
+            outputShape = interpreter.getOutputTensor(0).shape();int[] in = interpreter.getInputTensor(0).shape(); // [1,H,W,3] hoặc [1,3,H,W]
+            inputNchw = in.length == 4 && in[1] == 3;
+            inputSize = inputNchw ? in[2] : in[1];
+            Log.i(TAG, "YOLO input shape: " + java.util.Arrays.toString(in)
+                    + " nchw=" + inputNchw + " size=" + inputSize);
+
             // Heuristic: [1,84,8400] channel-first; [1,8400,84] channel-last
             outputIsChannelFirst = outputShape.length == 3
                     && outputShape[1] < outputShape[2];
@@ -84,20 +86,28 @@ public class YoloDetector {
         List<DetectionResult> out = new ArrayList<>();
         if (!ready || bitmap == null) return out;
 
-        Bitmap resized = Bitmap.createScaledBitmap(bitmap, ModelConfig.INPUT_SIZE,
-                ModelConfig.INPUT_SIZE, true);
-        ByteBuffer input = ByteBuffer.allocateDirect(
-                        4 * ModelConfig.INPUT_SIZE * ModelConfig.INPUT_SIZE * 3)
-                .order(ByteOrder.nativeOrder());
-        int[] pixels = new int[ModelConfig.INPUT_SIZE * ModelConfig.INPUT_SIZE];
-        resized.getPixels(pixels, 0, ModelConfig.INPUT_SIZE, 0, 0,
-                ModelConfig.INPUT_SIZE, ModelConfig.INPUT_SIZE);
-        for (int p : pixels) {
-            input.putFloat(((p >> 16) & 0xFF) / 255f);
-            input.putFloat(((p >> 8) & 0xFF) / 255f);
-            input.putFloat((p & 0xFF) / 255f);
+        Bitmap resized = Bitmap.createScaledBitmap(bitmap, inputSize, inputSize, true);
+        int n = inputSize * inputSize;
+        int[] pixels = new int[n];
+        resized.getPixels(pixels, 0, inputSize, 0, 0, inputSize, inputSize);
+        ByteBuffer input = ByteBuffer.allocateDirect(4 * n * 3).order(ByteOrder.nativeOrder());
+        if (inputNchw) {
+            java.nio.FloatBuffer fb = input.asFloatBuffer();
+            for (int i = 0; i < n; i++) {
+                int p = pixels[i];
+                fb.put(i,         ((p >> 16) & 0xFF) / 255f);
+                fb.put(n + i,     ((p >> 8) & 0xFF) / 255f);
+                fb.put(2 * n + i, (p & 0xFF) / 255f);
+            }
+        } else {
+            for (int p : pixels) {
+                input.putFloat(((p >> 16) & 0xFF) / 255f);
+                input.putFloat(((p >> 8) & 0xFF) / 255f);
+                input.putFloat((p & 0xFF) / 255f);
+            }
         }
         input.rewind();
+        if (resized != bitmap) resized.recycle();
 
         float[][][] output;
         if (outputIsChannelFirst) {
@@ -122,6 +132,15 @@ public class YoloDetector {
         int nDet  = outputIsChannelFirst ? outputShape[2] : outputShape[1];
         List<float[]> raw = new ArrayList<>(); // [cx, cy, w, h, conf, classId]
         for (int i = 0; i < nDet; i++) {
+            float maxCoord = 0f;
+            for (float[] r : raw) maxCoord = Math.max(maxCoord, Math.max(r[2], r[3]));
+            if (!raw.isEmpty() && maxCoord <= 2f) {
+                for (float[] r : raw) {
+                    r[0] *= inputSize; r[1] *= inputSize;
+                    r[2] *= inputSize; r[3] *= inputSize;
+                }
+            }
+            Log.d(TAG, "candidates=" + raw.size() + " thr=" + confidenceThreshold);
             float cx, cy, w, h;
             int bestCls = -1; float bestConf = 0f;
             if (outputIsChannelFirst) {
@@ -155,8 +174,8 @@ public class YoloDetector {
         // NMS
         List<float[]> kept = nms(raw, ModelConfig.IOU_THRESHOLD, ModelConfig.MAX_DETECTIONS);
 
-        float sx = viewWidth  / (float) ModelConfig.INPUT_SIZE;
-        float sy = viewHeight / (float) ModelConfig.INPUT_SIZE;
+        float sx = viewWidth  / (float) inputSize;
+        float sy = viewHeight / (float) inputSize;
 
         for (float[] d : kept) {
             float cx = d[0] * sx, cy = d[1] * sy;

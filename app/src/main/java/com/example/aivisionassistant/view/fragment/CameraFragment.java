@@ -226,15 +226,18 @@ public class CameraFragment extends Fragment {
                     // Nếu câu lệnh chứa "xung quanh", "đây là gì", "đọc" → Gemini
                     String lower = text.toLowerCase();
                     if (lower.contains("xung quanh") || lower.contains("mô tả")) {
+                        guidanceController.clearTarget();
+                        detectionManager.setTargetLabel(null);
                         detectionManager.describeScene(requireContext(), text, geminiCb());
                     } else if (lower.contains("đọc")) {
                         detectionManager.readText(requireContext(), geminiCb());
                     } else if (lower.contains("đây là") || lower.contains("vật gì")) {
                         detectionManager.identifyObject(requireContext(), geminiCb());
                     } else {
-                        // Tìm đồ vật bằng YOLO
+                        // Tìm đồ vật bằng YOLO + hướng dẫn tiếp cận
                         detectionManager.setTargetLabel(text);
-                        showMessage("Đang tìm " + text);
+                        guidanceController.setTarget(text);
+                        showMessage(getString(R.string.guidance_searching, text));
                     }
                 }
                 @Override public void onSpeechError(int code, String msg) {
