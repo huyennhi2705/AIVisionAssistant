@@ -23,6 +23,10 @@ public class HistoryDao {
         cv.put(DatabaseContract.COL_STATUS, h.getStatus());
         cv.put(DatabaseContract.COL_SEARCH_DURATION, h.getSearchDuration());
         cv.put(DatabaseContract.COL_CONTEXT, h.getContextNote());
+        cv.put(DatabaseContract.COL_CONFIDENCE, h.getConfidence());
+        cv.put(DatabaseContract.COL_DIRECTION, h.getDirection());
+        cv.put(DatabaseContract.COL_DISTANCE, h.getDistance());
+        cv.put(DatabaseContract.COL_SURROUNDINGS, h.getSurroundings());
         return db.insert(DatabaseContract.TABLE_HISTORY, null, cv);
     }
 
@@ -94,6 +98,10 @@ public class HistoryDao {
         h.setStatus(c.getString(c.getColumnIndexOrThrow(DatabaseContract.COL_STATUS)));
         h.setSearchDuration(c.getDouble(c.getColumnIndexOrThrow(DatabaseContract.COL_SEARCH_DURATION)));
         h.setContextNote(c.getString(c.getColumnIndexOrThrow(DatabaseContract.COL_CONTEXT)));
+        h.setConfidence(c.getInt(c.getColumnIndexOrThrow(DatabaseContract.COL_CONFIDENCE)));
+        h.setDirection(c.getString(c.getColumnIndexOrThrow(DatabaseContract.COL_DIRECTION)));
+        h.setDistance(c.getString(c.getColumnIndexOrThrow(DatabaseContract.COL_DISTANCE)));
+        h.setSurroundings(c.getString(c.getColumnIndexOrThrow(DatabaseContract.COL_SURROUNDINGS)));
         return h;
     }
 }

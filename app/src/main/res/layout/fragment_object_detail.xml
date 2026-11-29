@@ -28,19 +28,7 @@
         <android.widget.Button android:id="@+id/btnRepeat" style="@style/AppButtonPrimary"
             android:text="@string/object_detail_repeat"/>
 
-        <android.widget.Button android:id="@+id/btnAskGemini" style="@style/AppButtonOutline"
-            android:layout_marginTop="@dimen/button_margin_between"
-            android:text="@string/object_detail_ask_gemini"/>
 
-        <TextView
-            android:id="@+id/tvGeminiAnswer"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/spacing_m"
-            android:padding="@dimen/spacing_s"
-            android:background="@color/color_white"
-            android:textColor="@color/color_black"
-            android:textSize="@dimen/text_body"
-            android:lineSpacingMultiplier="1.3"/>
+
     </LinearLayout>
 </ScrollView>

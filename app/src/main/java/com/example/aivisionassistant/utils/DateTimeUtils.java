@@ -10,7 +10,7 @@ public class DateTimeUtils {
                 .format(new Date(ts));
     }
     public static String formatTimestampHm(long ts) {
-        return new SimpleDateFormat("HH giờ mm phút", Locale.getDefault())
+        return new SimpleDateFormat("HH 'giờ' mm 'phút'", Locale.getDefault())
                 .format(new Date(ts));
     }
 }

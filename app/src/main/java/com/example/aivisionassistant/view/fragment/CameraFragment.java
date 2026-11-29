@@ -326,10 +326,20 @@ public class CameraFragment extends Fragment {
         h.setSearchDuration(Math.max(0, now - searchStartTime) / 1000.0);
         h.setContextNote("Ở " + positionOf(d).replaceFirst("^ở ", "")
                 + " - độ tin cậy " + Math.round(d.confidence * 100) + "%");
+        h.setConfidence(Math.round(d.confidence * 100));
+        h.setDirection(positionOf(d).replaceFirst("^ở ", ""));
+        h.setDistance(distanceOf(d));
         HistoryRepository.getInstance(requireContext()).insert(h);
         Log.d("CameraFragment", "Đã lưu lịch sử: " + d.vietnameseName);
     }
-
+    private String distanceOf(DetectionResult d) {
+        float area = d.areaRatio();
+        float k = SMALL.contains(d.englishName) ? 0.25f : 1f;
+        if (area >= 0.30f * k) return "Ngay trước mặt";
+        if (area >= 0.10f * k) return "Khoảng một sải tay";
+        if (area >= 0.03f * k) return "Khoảng 2 đến 3 bước";
+        return "Còn xa";
+    }
     // ===================== Hướng dẫn / mô tả =====================
 
     /** Vị trí vật trong khung hình: trái/phải/giữa và trên/dưới. */

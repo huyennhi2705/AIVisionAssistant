@@ -32,11 +32,8 @@ public class GeminiHelper {
             "https://generativelanguage.googleapis.com/v1beta/models/";
 
     // Model chính
-    private static final String PRIMARY_MODEL = "gemini-3.8-flash";
-
-    // Model dự phòng cho lần thử cuối. Muốn dùng model nhẹ hơn (flash-lite)
-    // thì thay tên ở đây. Để bằng PRIMARY_MODEL nếu chưa muốn fallback.
-    private static final String FALLBACK_MODEL = PRIMARY_MODEL;
+    private static final String PRIMARY_MODEL = "gemini-3.5-flash";
+    private static final String FALLBACK_MODEL = "gemini-3.5-flash-lite";
 
     // Tổng số lần thử (1 lần đầu + 2 lần retry)
     private static final int MAX_ATTEMPTS = 3;
@@ -117,7 +114,7 @@ public class GeminiHelper {
     // ------------------------------------------------------------------
     private void send(String bodyJson, int attempt, GeminiCallback cb) {
         // Lần cuối dùng model dự phòng
-        String model = (attempt >= MAX_ATTEMPTS - 1) ? FALLBACK_MODEL : PRIMARY_MODEL;
+        String model = (attempt >= 1) ? FALLBACK_MODEL : PRIMARY_MODEL;
 
         Request request = new Request.Builder()
                 .url(BASE_URL + model + ":generateContent")

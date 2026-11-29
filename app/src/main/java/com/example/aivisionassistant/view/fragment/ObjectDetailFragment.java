@@ -16,14 +16,15 @@ import com.example.aivisionassistant.callback.HistoryCallback;
 import com.example.aivisionassistant.controller.accessibility.TTSManager;
 import com.example.aivisionassistant.model.entity.ScanHistory;
 import com.example.aivisionassistant.model.repository.HistoryRepository;
+import com.example.aivisionassistant.utils.DateTimeUtils;
 
 import java.util.List;
 
 public class ObjectDetailFragment extends Fragment {
 
     private long historyId = -1;
-    private TextView tvLabel, tvConf, tvDir, tvDist, tvSource, tvTime, tvAnswer;
-    private Button btnRepeat, btnAsk;
+    private TextView tvLabel, tvConf, tvDir, tvDist, tvSource, tvTime, tvSurroundings;
+    private Button btnRepeat;
     private HistoryRepository repo;
     private TTSManager tts;
     private ScanHistory current;
@@ -37,7 +38,7 @@ public class ObjectDetailFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View v, @Nullable Bundle s) {
         super.onViewCreated(v, s);
-        if (getArguments() != null) historyId = getArguments().getLong("historyId", -1);
+        if (getArguments() != null) historyId = getArguments().getLong("objectId", -1);
 
         tvLabel  = v.findViewById(R.id.tvDetailLabel);
         tvConf   = v.findViewById(R.id.tvDetailConfidence);
@@ -45,39 +46,17 @@ public class ObjectDetailFragment extends Fragment {
         tvDist   = v.findViewById(R.id.tvDetailDistance);
         tvSource = v.findViewById(R.id.tvDetailSource);
         tvTime   = v.findViewById(R.id.tvDetailTime);
-        tvAnswer = v.findViewById(R.id.tvGeminiAnswer);
+        tvSurroundings = v.findViewById(R.id.tvDetailSurr   oundings);
         btnRepeat = v.findViewById(R.id.btnRepeat);
-        btnAsk   = v.findViewById(R.id.btnAskGemini);
 
         repo = HistoryRepository.getInstance(requireContext());
         tts = TTSManager.getInstance(requireContext());
 
-        btnRepeat.setOnClickListener(x -> {
-            if (current != null) tts.speak(current.toSpokenText(), true);
-        });
-        btnAsk.setOnClickListener(x -> {
-            if (current != null) {
-                String q = "Hãy mô tả chi tiết hơn về " + current.getObjectName();
-                tts.speak("Đang hỏi AI.", true);
-                com.example.aivisionassistant.controller.ai.DetectionManager dm =
-                        new com.example.aivisionassistant.controller.ai.DetectionManager(
-                                requireContext(),
-                                com.example.aivisionassistant.model.repository.SettingsRepository
-                                        .getInstance(requireContext()));
-                dm.askText(requireContext(), q, new com.example.aivisionassistant.callback.GeminiCallback() {
-                    @Override public void onGeminiSuccess(String text) {
-                        if (!isAdded()) return;
-                        tvAnswer.setText(text);
-                        tts.speak(text, true);
-                    }
-                    @Override public void onGeminiError(String m) {
-                        if (!isAdded()) return;
-                        tvAnswer.setText(m);
-                        tts.speak(m, true);
-                    }
-                });
-            }
-        });
+        if (btnRepeat != null) {
+            btnRepeat.setOnClickListener(x -> {
+                if (current != null) tts.speak(current.toSpokenText(), true);
+            });
+        }
 
         if (historyId > 0) loadFromHistory();
     }
@@ -101,12 +80,19 @@ public class ObjectDetailFragment extends Fragment {
 
     private void bindHistory(ScanHistory h) {
         tvLabel.setText(h.getObjectName());
-        tvConf.setText(getString(R.string.object_detail_confidence) + ": -");
-        tvDir.setText(getString(R.string.object_detail_direction) + ": -");
-        tvDist.setText(getString(R.string.object_detail_distance) + ": -");
-        tvSource.setText(getString(R.string.object_detail_source) + ": "
-                + (h.getStatus() != null ? h.getStatus() : "-"));
-        tvTime.setText(getString(R.string.object_detail_time) + ": "
-                + com.example.aivisionassistant.utils.DateTimeUtils.formatTimestamp(h.getTimestamp()));
+        if (tvConf != null) tvConf.setText(getString(R.string.object_detail_confidence)
+                + ": " + h.getConfidence() + "%");
+        if (tvDir != null) tvDir.setText(getString(R.string.object_detail_direction) + ": "
+                + (h.getDirection() != null ? h.getDirection() : "-"));
+        if (tvDist != null) tvDist.setText(getString(R.string.object_detail_distance) + ": "
+                + (h.getDistance() != null ? h.getDistance() : "-"));
+        if (tvSource != null) tvSource.setText(getString(R.string.object_detail_source) + ": Camera");
+        if (tvTime != null) tvTime.setText(getString(R.string.object_detail_time) + ": "
+                + DateTimeUtils.formatTimestamp(h.getTimestamp()));
+        if (tvSurroundings != null) {
+            String s = h.getSurroundings();
+            tvSurroundings.setText("Xung quanh: "
+                    + (s != null && !s.isEmpty() ? s : "không thấy vật nào khác"));
+        }
     }
 }
